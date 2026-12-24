@@ -1,0 +1,28 @@
+
+# Dependencies
+node_modules/
+
+# Build files
+frontend/dist/
+backend/hospital-backend/target/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+backend-error.txt
+
+# ZIP backups
+backend.zip
+frontend.zip
+
+# Operating system files
+.DS_Store
+Thumbs.db

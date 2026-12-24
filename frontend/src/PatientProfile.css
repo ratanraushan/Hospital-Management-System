@@ -1,0 +1,297 @@
+/* =========================================
+   PATIENT PROFILE PAGE
+   ========================================= */
+
+.profile-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 50px 60px;
+    box-sizing: border-box;
+    color: #1f2937;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   TOP HEADER
+   ========================================= */
+
+.profile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+}
+
+.profile-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.profile-top h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.profile-top p {
+    margin: 10px 0 0;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+.profile-avatar-large {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #eaf3ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+/* =========================================
+   PROFILE CARD
+   ========================================= */
+
+.profile-form-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   CARD TITLE
+   ========================================= */
+
+.profile-card-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.profile-title-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: #eaf3ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.profile-card-title h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.profile-card-title p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* =========================================
+   FORM
+   ========================================= */
+
+.profile-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px;
+    row-gap: 22px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.profile-field input,
+.profile-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fafb;
+    color: #111827;
+    font-size: 14px;
+    padding: 11px 13px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.profile-field input {
+    height: 44px;
+}
+
+.profile-field textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* Read-only fields */
+
+.profile-field input[readonly],
+.profile-field textarea[readonly] {
+    background: #f8fafc;
+    color: #374151;
+    cursor: default;
+}
+
+/* Editable fields */
+
+.profile-field input:not([readonly]),
+.profile-field textarea:not([readonly]) {
+    background: #ffffff;
+    border-color: #0b63ce;
+}
+
+.profile-field input:not([readonly]):focus,
+.profile-field textarea:not([readonly]):focus {
+    border-color: #0b63ce;
+    box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.10);
+}
+
+/* =========================================
+   FULL WIDTH ADDRESS
+   ========================================= */
+
+.profile-field-full {
+    grid-column: 1 / -1;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.profile-buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 10px;
+    margin-top: 5px;
+    border-top: 1px solid #edf0f4;
+}
+
+.profile-buttons button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.profile-buttons button:first-child {
+    background: #0b63ce;
+    color: white;
+}
+
+.profile-buttons button:first-child:hover {
+    background: #084fa8;
+}
+
+.profile-buttons button:last-child {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.profile-buttons button:last-child:hover {
+    background: #e5e7eb;
+}
+
+.profile-buttons button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   LOADING / ERROR
+   ========================================= */
+
+.profile-page > h2 {
+    color: #111827;
+    margin-top: 20px;
+}
+
+.profile-page > p {
+    color: #6b7280;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 800px) {
+
+    .profile-page {
+        padding: 30px 25px 50px;
+    }
+
+    .profile-form-card {
+        padding: 24px;
+    }
+
+    .profile-form {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-field-full,
+    .profile-buttons {
+        grid-column: 1;
+    }
+
+    .profile-top h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .profile-page {
+        padding: 25px 15px 40px;
+    }
+
+    .profile-form-card {
+        padding: 18px;
+    }
+
+    .profile-top h1 {
+        font-size: 27px;
+    }
+
+    .profile-buttons {
+        flex-direction: column;
+    }
+
+    .profile-buttons button {
+        width: 100%;
+    }
+}

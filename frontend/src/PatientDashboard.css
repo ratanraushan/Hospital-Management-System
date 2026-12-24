@@ -1,0 +1,468 @@
+/* =========================================================
+   MEDCARE - PATIENT DASHBOARD
+   ========================================================= */
+
+.patient-dashboard {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    background: #f6f8fc;
+    color: #172033;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================================
+   FIXED LEFT SIDEBAR
+   ========================================================= */
+
+.patient-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 250px;
+    height: 100vh;
+
+    padding: 25px 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: linear-gradient(
+        180deg,
+        #0866d9 0%,
+        #0755b8 100%
+    );
+
+    color: white;
+
+    z-index: 1000;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.patient-logo {
+    min-height: 65px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 10px 25px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+    color: white;
+
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+.patient-menu {
+    margin-top: 28px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+
+.patient-menu button {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    display: flex;
+    align-items: center;
+
+    border: none;
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.patient-menu button:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: white;
+}
+
+
+.patient-menu button:focus {
+    outline: none;
+}
+
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+.logout-button {
+    width: 100%;
+    min-height: 46px;
+
+    margin-top: auto;
+    padding: 12px 14px;
+
+    display: flex;
+    align-items: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+
+.logout-button:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+
+/* =========================================================
+   MAIN WINDOW
+   ========================================================= */
+
+.patient-main {
+    width: calc(100% - 250px);
+
+    min-width: 0;
+    min-height: 100vh;
+
+    margin-left: 250px;
+
+    padding: 35px 45px 60px;
+
+    background: #f6f8fc;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   WELCOME HEADER
+   ========================================================= */
+
+.patient-header {
+    width: 100%;
+
+    min-height: 145px;
+
+    margin-bottom: 28px;
+    padding: 30px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    border-radius: 16px;
+
+    background: linear-gradient(
+        120deg,
+        #0866d9 0%,
+        #2584ee 100%
+    );
+
+    color: white;
+
+    box-shadow:
+        0 6px 20px rgba(8, 102, 217, 0.12);
+}
+
+
+.patient-header p {
+    margin: 0 0 7px;
+
+    color: white;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    opacity: 0.85;
+}
+
+
+.patient-header h1 {
+    margin: 0 0 8px;
+
+    color: white;
+
+    font-size: 30px;
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+
+.patient-header span {
+    display: block;
+
+    color: white;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    opacity: 0.9;
+}
+
+
+/* =========================================================
+   AVATAR
+   ========================================================= */
+
+.patient-avatar {
+    width: 85px;
+    height: 85px;
+
+    min-width: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.14);
+
+    font-size: 42px;
+}
+
+
+/* =========================================================
+   DASHBOARD CARDS
+   ========================================================= */
+
+.patient-cards {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+
+.patient-card {
+    min-width: 0;
+
+    padding: 25px;
+
+    border: 1px solid #e8edf4;
+    border-radius: 15px;
+
+    background: white;
+
+    box-shadow:
+        0 4px 15px rgba(15, 23, 42, 0.04);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.patient-card:hover {
+    transform: translateY(-3px);
+
+    border-color: #cfe1fa;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #eaf3ff;
+
+    font-size: 23px;
+}
+
+
+.patient-card h3 {
+    margin: 0 0 8px;
+
+    color: #172033;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+.patient-card p {
+    margin: 0;
+
+    color: #718096;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   WELCOME / LOWER SECTION
+   ========================================================= */
+
+.patient-welcome {
+    width: 100%;
+
+    padding: 28px;
+
+    border: 1px solid #e8edf4;
+    border-radius: 15px;
+
+    background: white;
+
+    box-shadow:
+        0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+
+.patient-welcome h2 {
+    margin: 0 0 8px;
+
+    color: #172033;
+
+    font-size: 22px;
+}
+
+
+.patient-welcome p {
+    margin: 0;
+
+    color: #718096;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .patient-main {
+        padding: 30px;
+    }
+
+    .patient-cards {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .patient-sidebar {
+        width: 220px;
+    }
+
+    .patient-main {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+        padding: 25px;
+    }
+
+    .patient-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-header {
+        padding: 25px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .patient-sidebar {
+        position: relative;
+
+        width: 100%;
+        height: auto;
+        min-height: auto;
+    }
+
+    .patient-dashboard {
+        display: block;
+    }
+
+    .patient-main {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .patient-header {
+        min-height: auto;
+
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .patient-avatar {
+        display: none;
+    }
+}

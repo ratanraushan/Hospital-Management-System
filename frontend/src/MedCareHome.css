@@ -1,0 +1,606 @@
+/* =========================================================
+   MEDCARE HOME PAGE CSS
+   SAFE / SCOPED VERSION
+
+   IMPORTANT:
+   All home-page styles are scoped with .hospital-page
+   so they do NOT affect:
+   - Doctor Dashboard
+   - Doctor Appointments
+   - Doctor Prescriptions
+   - Patient Dashboard
+   - Patient pages
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================================
+   HOME PAGE MAIN CONTAINER
+========================================================= */
+
+.hospital-page {
+  min-height: 100vh;
+  background: #f7fbff;
+  color: #172033;
+}
+
+
+/* =========================================================
+   NAVIGATION BAR
+========================================================= */
+
+.hospital-page .navbar {
+  height: 75px;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 8%;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #e8eef5;
+}
+
+
+/* Logo */
+
+.hospital-page .logo {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 23px;
+  font-weight: 700;
+
+  color: #1264d6;
+
+  white-space: nowrap;
+}
+
+
+/* Navigation links */
+
+.hospital-page .nav-links {
+  display: flex;
+  align-items: center;
+
+  gap: 35px;
+}
+
+.hospital-page .nav-links a {
+  text-decoration: none;
+
+  color: #4b5563;
+
+  font-size: 15px;
+
+  transition: color 0.2s ease;
+}
+
+.hospital-page .nav-links a:hover {
+  color: #1264d6;
+}
+
+
+/* Sign In / Login button */
+
+.hospital-page .login-btn {
+  border: none;
+
+  background: #1264d6;
+
+  color: #ffffff;
+
+  padding: 11px 25px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hospital-page .login-btn:hover {
+  background: #0e55b8;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.hospital-page .hero {
+  min-height: 560px;
+
+  padding: 80px 8%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 70px;
+
+  background:
+    radial-gradient(
+      circle at 85% 30%,
+      #dceeff,
+      transparent 30%
+    ),
+    #f7fbff;
+}
+
+
+/* Hero left content */
+
+.hospital-page .hero-content {
+  max-width: 650px;
+}
+
+
+/* Small heading */
+
+.hospital-page .small-title {
+  margin: 0 0 15px;
+
+  color: #1264d6;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+
+/* Main heading */
+
+.hospital-page .hero h1 {
+  margin: 0 0 25px;
+
+  font-size: 58px;
+
+  line-height: 1.1;
+
+  font-weight: 700;
+
+  color: #172033;
+}
+
+
+/* Highlighted heading text */
+
+.hospital-page .hero h1 span {
+  color: #1264d6;
+}
+
+
+/* Hero paragraph */
+
+.hospital-page .hero-text {
+  margin: 0;
+
+  max-width: 570px;
+
+  color: #64748b;
+
+  font-size: 17px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   HERO BUTTONS
+========================================================= */
+
+.hospital-page .hero-buttons {
+  display: flex;
+
+  gap: 15px;
+
+  margin-top: 30px;
+}
+
+
+/* Both buttons */
+
+.hospital-page .primary-btn,
+.hospital-page .secondary-btn {
+  padding: 14px 25px;
+
+  border-radius: 9px;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* Primary button */
+
+.hospital-page .primary-btn {
+  border: none;
+
+  background: #1264d6;
+
+  color: #ffffff;
+}
+
+.hospital-page .primary-btn:hover {
+  background: #0e55b8;
+
+  transform: translateY(-1px);
+}
+
+
+/* Secondary button */
+
+.hospital-page .secondary-btn {
+  background: #ffffff;
+
+  border: 1px solid #cbd5e1;
+
+  color: #334155;
+}
+
+.hospital-page .secondary-btn:hover {
+  border-color: #1264d6;
+
+  color: #1264d6;
+}
+
+
+/* =========================================================
+   HERO CARD
+========================================================= */
+
+.hospital-page .hero-card {
+  width: 350px;
+
+  flex: 0 0 350px;
+
+  padding: 35px;
+
+  background: #ffffff;
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 20px 50px rgba(30, 80, 130, 0.12);
+
+  text-align: center;
+}
+
+
+/* Doctor icon */
+
+.hospital-page .doctor-icon {
+  margin-bottom: 15px;
+
+  font-size: 80px;
+}
+
+
+/* Hero card heading */
+
+.hospital-page .hero-card h3 {
+  margin: 0 0 10px;
+
+  font-size: 24px;
+
+  color: #172033;
+}
+
+
+/* Hero card paragraph */
+
+.hospital-page .hero-card p {
+  margin: 0;
+
+  color: #64748b;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   STATISTICS INSIDE HERO CARD
+========================================================= */
+
+.hospital-page .stats {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 30px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #e5e7eb;
+}
+
+.hospital-page .stats div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.hospital-page .stats strong {
+  color: #1264d6;
+
+  font-size: 20px;
+}
+
+.hospital-page .stats small {
+  color: #64748b;
+}
+
+
+/* =========================================================
+   SERVICES SECTION
+========================================================= */
+
+.hospital-page .services {
+  padding: 90px 8%;
+
+  background: #ffffff;
+
+  text-align: center;
+}
+
+
+/* Services heading */
+
+.hospital-page .services h2 {
+  margin: 0 0 45px;
+
+  font-size: 38px;
+
+  color: #172033;
+}
+
+
+/* Services grid */
+
+.hospital-page .service-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 22px;
+}
+
+
+/* Individual service */
+
+.hospital-page .service-card {
+  padding: 30px 22px;
+
+  border: 1px solid #e5edf5;
+
+  border-radius: 15px;
+
+  background: #ffffff;
+
+  text-align: left;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.hospital-page .service-card:hover {
+  transform: translateY(-7px);
+
+  box-shadow:
+    0 15px 35px rgba(30, 80, 130, 0.1);
+}
+
+
+/* Service icon */
+
+.hospital-page .service-icon {
+  margin-bottom: 20px;
+
+  font-size: 35px;
+}
+
+
+/* Service title */
+
+.hospital-page .service-card h3 {
+  margin: 0 0 12px;
+
+  color: #172033;
+}
+
+
+/* Service description */
+
+.hospital-page .service-card p {
+  margin: 0;
+
+  color: #64748b;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.hospital-page footer {
+  padding: 40px 8%;
+
+  background: #101828;
+
+  color: #ffffff;
+}
+
+.hospital-page footer p {
+  margin: 12px 0 0;
+
+  color: #98a2b3;
+}
+
+
+/* Copyright */
+
+.hospital-page .copyright {
+  margin-top: 25px;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .hospital-page .nav-links {
+    display: none;
+  }
+
+  .hospital-page .hero {
+    flex-direction: column;
+
+    text-align: center;
+
+    padding: 65px 7%;
+  }
+
+  .hospital-page .hero-content {
+    max-width: 700px;
+  }
+
+  .hospital-page .hero-text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hospital-page .hero-buttons {
+    justify-content: center;
+  }
+
+  .hospital-page .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .hospital-page .navbar {
+    padding: 0 5%;
+  }
+
+  .hospital-page .login-btn {
+    padding: 10px 16px;
+  }
+
+  .hospital-page .hero {
+    padding: 50px 5%;
+  }
+
+  .hospital-page .hero h1 {
+    font-size: 40px;
+  }
+
+  .hospital-page .hero-card {
+    width: 100%;
+
+    max-width: 350px;
+
+    flex-basis: auto;
+  }
+
+  .hospital-page .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hospital-page .hero-buttons {
+    flex-direction: column;
+
+    align-items: center;
+  }
+
+  .hospital-page .primary-btn,
+  .hospital-page .secondary-btn {
+    width: 100%;
+
+    max-width: 300px;
+  }
+  /* =========================================================
+   PUBLIC TOP NAVIGATION BUTTONS
+   ========================================================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.public-nav-button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 5px 0;
+  transition: 0.25s ease;
+}
+
+.public-nav-button:hover {
+  color: #1769e0;
+}
+
+.public-nav-button.active {
+  color: #1769e0;
+  font-weight: 700;
+}
+}

@@ -1,0 +1,1062 @@
+
+/* =========================================================
+   MEDCARE LOGIN PAGE
+   Original layout + About page blue colour theme
+========================================================= */
+
+.med-login-page {
+    min-height: 100vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(360px, 0.92fr) minmax(520px, 1.08fr);
+    background: #f0f8ff;
+    color: #17243a;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* LEFT SHOWCASE */
+
+.med-login-showcase {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    padding: 42px clamp(34px, 5.5vw, 88px) 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #123568;
+    background:
+        radial-gradient(circle at 78% 68%, rgba(25,118,210,.10), transparent 28%),
+        linear-gradient(145deg, #f4faff 0%, #e5f3ff 48%, #d7ecff 100%);
+}
+
+.med-login-brand,
+.med-mobile-brand {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    width: fit-content;
+    color: #123568;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.med-login-brand > span:last-child > span,
+.med-mobile-brand > span:last-child > span {
+    color: #1976d2;
+}
+
+.med-brand-mark {
+    width: 39px;
+    height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #fff;
+    background: #16a9c1;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+.med-showcase-content {
+    position: relative;
+    z-index: 2;
+    width: min(560px, 100%);
+    margin: auto 0;
+    padding: 70px 0 80px;
+}
+
+.med-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    color: #1976d2;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.1px;
+}
+
+.med-eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1976d2;
+    box-shadow: 0 0 0 5px rgba(25,118,210,.12);
+}
+
+.med-showcase-content h1 {
+    margin: 0;
+    color: #123568;
+    font-size: clamp(44px, 5.2vw, 72px);
+    line-height: 1.04;
+    font-weight: 750;
+    letter-spacing: -2.8px;
+}
+
+.med-showcase-content h1 em {
+    color: #1976d2;
+    font-style: normal;
+}
+
+.med-showcase-content > p {
+    max-width: 455px;
+    margin: 25px 0 0;
+    color: #526b86;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.med-showcase-points {
+    display: grid;
+    gap: 16px;
+    margin-top: 38px;
+}
+
+.med-showcase-points > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #345574;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.med-point-icon {
+    width: 23px;
+    height: 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 23px;
+    border: 1px solid rgba(25,118,210,.45);
+    border-radius: 50%;
+    color: #1976d2;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.med-showcase-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #6685a4;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.med-decoration {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(25,118,210,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.med-decoration-one {
+    width: 420px;
+    height: 420px;
+    right: -210px;
+    top: 15%;
+}
+
+.med-decoration-two {
+    width: 590px;
+    height: 590px;
+    right: -295px;
+    top: 7%;
+}
+
+.med-decoration-three {
+    width: 240px;
+    height: 240px;
+    right: 8%;
+    bottom: -140px;
+    background: rgba(25,118,210,.045);
+}
+
+/* RIGHT LOGIN PANEL */
+
+.med-login-panel {
+    min-height: 100vh;
+    padding: 42px clamp(25px, 5vw, 76px) 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 95% 5%, rgba(25,118,210,.055), transparent 25%),
+        #f0f8ff;
+}
+
+.med-login-card {
+    width: min(100%, 490px);
+    padding: clamp(25px, 3vw, 42px);
+    border: 1px solid #e1edf8;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 22px 70px rgba(22,54,83,.09);
+}
+
+.med-mobile-brand {
+    display: none;
+    margin-bottom: 30px;
+    color: #123568;
+}
+
+.med-mobile-brand .med-brand-mark {
+    background: #16a9c1;
+    color: #fff;
+}
+
+.med-card-heading {
+    margin-bottom: 27px;
+}
+
+.med-heading-kicker {
+    margin-bottom: 10px;
+    color: #1976d2;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.med-card-heading h2 {
+    margin: 0;
+    color: #123568;
+    font-size: clamp(25px, 2.3vw, 31px);
+    font-weight: 750;
+    letter-spacing: -.8px;
+}
+
+.med-card-heading p {
+    margin: 10px 0 0;
+    color: #71849a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* LOGIN FORM */
+
+.med-login-form {
+    display: grid;
+    gap: 18px;
+}
+
+.med-field-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.med-field-label {
+    display: block;
+    margin: 0;
+    color: #344f70;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ROLE SELECTION */
+
+.med-role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: -10px;
+}
+
+.med-role-option {
+    position: relative;
+    min-width: 0;
+    min-height: 86px;
+    padding: 12px 8px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    border: 1px solid #dce8f5;
+    border-radius: 12px;
+    background: #fff;
+    color: #42546a;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .18s ease, background .18s ease,
+        transform .18s ease, box-shadow .18s ease;
+}
+
+.med-role-option:hover {
+    border-color: #90c5f5;
+    transform: translateY(-1px);
+}
+
+.med-role-option.is-selected {
+    border-color: #1976d2;
+    background: #eaf4ff;
+    box-shadow: 0 0 0 2px rgba(25,118,210,.08);
+}
+
+.med-role-icon {
+    width: 27px;
+    height: 27px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #edf5fd;
+    color: #52769a;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.med-role-option.is-selected .med-role-icon {
+    background: #d5eaff;
+    color: #1976d2;
+}
+
+.med-role-copy {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+}
+
+.med-role-copy strong {
+    color: #243e5c;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.med-role-copy small {
+    color: #8295a9;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.med-role-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 15px;
+    height: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #1976d2;
+    color: white;
+    font-size: 9px;
+    opacity: 0;
+    transform: scale(.7);
+    transition: .18s ease;
+}
+
+.med-role-option.is-selected .med-role-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* INPUT FIELDS */
+
+.med-input-group {
+    display: grid;
+    gap: 8px;
+}
+
+.med-input-wrap {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid #dce7f2;
+    border-radius: 10px;
+    background: #f9fcff;
+    transition: border-color .18s ease, box-shadow .18s ease,
+        background .18s ease;
+}
+
+.med-input-wrap:focus-within {
+    border-color: #1976d2;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(25,118,210,.10);
+}
+
+.med-input-icon {
+    flex: 0 0 auto;
+    color: #829bb5;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.med-input-wrap input {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #253f5e;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.med-input-wrap input::placeholder {
+    color: #a0afbf;
+}
+
+.med-input-wrap input:focus {
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+}
+
+.med-text-button,
+.med-password-toggle {
+    flex: 0 0 auto;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: #1976d2;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.med-text-button:hover,
+.med-password-toggle:hover {
+    color: #1258a5;
+    text-decoration: underline;
+}
+
+/* ERROR MESSAGE */
+
+.med-login-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 11px 12px;
+    border: 1px solid #f5d0ce;
+    border-radius: 9px;
+    background: #fff7f6;
+    color: #a33c37;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.med-login-error > span {
+    width: 17px;
+    height: 17px;
+    display: inline-flex;
+    flex: 0 0 17px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f9dfdc;
+    font-weight: 800;
+}
+
+/* SIGN IN BUTTON */
+
+.med-submit-button {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 1px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #1976d2, #258fe5);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 750;
+    box-shadow: 0 8px 18px rgba(25,118,210,.18);
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+.med-submit-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: linear-gradient(100deg, #1565c0, #1976d2);
+    box-shadow: 0 11px 22px rgba(25,118,210,.24);
+}
+
+.med-submit-button:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.med-spinner {
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: med-spin .7s linear infinite;
+}
+
+@keyframes med-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* GOOGLE SIGN IN */
+
+.med-divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 22px 0 17px;
+    color: #91a1b2;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+}
+
+.med-divider::before,
+.med-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #e6edf5;
+}
+
+.med-google-area {
+    min-height: 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.med-google-button {
+    min-height: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.med-google-loading {
+    color: #91a1b2;
+    font-size: 10px;
+}
+
+/* REGISTRATION LINKS */
+
+.med-register-links {
+    min-height: 36px;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.med-register-links p {
+    margin: 0;
+    color: #8495a8;
+    font-size: 11px;
+}
+
+.med-register-links button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #1976d2;
+    font-size: inherit;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.med-register-links button:hover {
+    text-decoration: underline;
+}
+
+/* SECURITY FOOTER */
+
+.med-login-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 19px;
+    padding-top: 17px;
+    border-top: 1px solid #e7eef6;
+    color: #899bad;
+    font-size: 10px;
+}
+
+.med-login-security span {
+    color: #1976d2;
+    font-size: 13px;
+}
+
+.med-panel-copyright {
+    margin-top: 20px;
+    color: #91a2b4;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* TABLET */
+
+@media (max-width: 980px) {
+    .med-login-page {
+        grid-template-columns: minmax(300px, .82fr) minmax(480px, 1.18fr);
+    }
+
+    .med-login-showcase {
+        padding-right: 35px;
+        padding-left: 35px;
+    }
+
+    .med-showcase-content h1 {
+        font-size: 48px;
+    }
+
+    .med-login-panel {
+        padding-right: 25px;
+        padding-left: 25px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    .med-login-page {
+        display: block;
+        min-height: 100vh;
+        background: #f0f8ff;
+    }
+
+    .med-login-showcase {
+        display: none;
+    }
+
+    .med-login-panel {
+        min-height: 100vh;
+        padding: 28px 18px 20px;
+        background: #f0f8ff;
+    }
+
+    .med-login-card {
+        width: min(100%, 490px);
+        padding: 27px 23px;
+        border-radius: 18px;
+    }
+
+    .med-mobile-brand {
+        display: inline-flex;
+    }
+
+    .med-card-heading h2 {
+        font-size: 26px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 390px) {
+    .med-login-panel {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+
+    .med-login-card {
+        padding: 23px 16px;
+    }
+
+    .med-role-grid {
+        gap: 6px;
+    }
+
+    .med-role-option {
+        padding-right: 6px;
+        padding-left: 6px;
+    }
+
+    .med-role-copy small {
+        font-size: 8px;
+    }
+
+    .med-showcase-footer {
+        flex-direction: column;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .med-login-page *,
+    .med-login-page *::before,
+    .med-login-page *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* =====================================================
+   PATIENT REGISTRATION PAGE
+===================================================== */
+
+.register-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    background: #f0f8ff;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #17243a;
+}
+
+.register-left {
+    width: 42%;
+    min-height: 100vh;
+    padding: 45px 5%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    color: #123568;
+    background: linear-gradient(145deg, #f4faff, #e5f3ff 55%, #d7ecff);
+}
+
+.register-brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #123568;
+}
+
+.register-message {
+    width: 100%;
+    max-width: 500px;
+    margin: auto 0;
+}
+
+.register-small-title {
+    color: #1976d2;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.register-message h1 {
+    color: #123568;
+    font-size: 48px;
+    line-height: 1.12;
+    margin: 0 0 22px;
+}
+
+.register-message h1 span {
+    color: #1976d2;
+}
+
+.register-message > p:last-of-type {
+    max-width: 450px;
+    color: #526b86;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.register-features {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.register-features div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #345574;
+    font-size: 14px;
+}
+
+.register-features span {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(25,118,210,.10);
+    color: #1976d2;
+    font-weight: bold;
+}
+
+.register-right {
+    width: 58%;
+    min-height: 100vh;
+    padding: 35px 40px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+}
+
+.register-box {
+    width: 100%;
+    max-width: 760px;
+    padding: 35px 40px;
+    box-sizing: border-box;
+    border: 1px solid #e1edf8;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 15px 45px rgba(20,70,120,.10);
+}
+
+.register-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.register-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #e3f2fd;
+    font-size: 24px;
+}
+
+.register-heading h2 {
+    margin: 0 0 5px;
+    color: #123568;
+    font-size: 26px;
+}
+
+.register-heading p {
+    margin: 0;
+    color: #8290a1;
+    font-size: 13px;
+}
+
+.register-form {
+    width: 100%;
+}
+
+.register-section {
+    margin: 25px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e8eef5;
+}
+
+.register-section h3 {
+    margin: 0 0 5px;
+    color: #123568;
+    font-size: 17px;
+}
+
+.register-section span {
+    color: #8a94a6;
+    font-size: 12px;
+}
+
+.register-grid {
+    width: 100%;
+    display: grid;
+    gap: 18px;
+}
+
+.register-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.register-full {
+    grid-column: 1 / -1;
+}
+
+.register-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.register-field label {
+    display: block;
+    margin: 0;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.register-field label b {
+    color: #d93025;
+}
+
+.register-field input,
+.register-field select,
+.register-field textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid #d7e0ea;
+    border-radius: 9px;
+    background: #fff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.register-field input,
+.register-field select {
+    height: 46px;
+}
+
+.register-field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.register-field input::placeholder,
+.register-field textarea::placeholder {
+    color: #9aa4b2;
+}
+
+.register-field input:focus,
+.register-field select:focus,
+.register-field textarea:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25,118,210,.10);
+}
+
+.register-button {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 28px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #1976d2, #258fe5);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.register-button:hover:not(:disabled) {
+    background: linear-gradient(100deg, #1565c0, #1976d2);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(25,118,210,.18);
+}
+
+.register-button:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+.register-login {
+    margin-top: 22px;
+    text-align: center;
+    color: #718096;
+    font-size: 14px;
+}
+
+.register-login button {
+    margin-left: 5px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #1976d2;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.register-login button:hover {
+    text-decoration: underline;
+}
+
+/* REGISTRATION RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .register-left {
+        width: 38%;
+        padding: 40px 4%;
+    }
+
+    .register-right {
+        width: 62%;
+        padding: 25px;
+    }
+
+    .register-box {
+        padding: 28px;
+    }
+
+    .register-message h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 800px) {
+    .register-page {
+        flex-direction: column;
+    }
+
+    .register-left,
+    .register-right {
+        width: 100%;
+    }
+
+    .register-left {
+        min-height: 330px;
+        padding: 30px;
+    }
+
+    .register-message {
+        margin: 45px 0 0;
+    }
+
+    .register-right {
+        min-height: auto;
+        padding: 25px 18px;
+    }
+
+    .register-box {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .register-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .register-full {
+        grid-column: auto;
+    }
+
+    .register-heading h2 {
+        font-size: 22px;
+    }
+
+    .register-message h1 {
+        font-size: 34px;
+    }
+}

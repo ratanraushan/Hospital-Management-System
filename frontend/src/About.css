@@ -1,0 +1,928 @@
+/* =========================================================
+   MEDCARE ABOUT PAGE
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.about-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f7fbff;
+  color: #14264a;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.about-header {
+  width: 100%;
+  height: 72px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  border-bottom: 1px solid #e8eef7;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.about-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-width: 220px;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0cc8a8, #1678e8);
+  color: white;
+  font-size: 27px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-logo h2 {
+  margin: 0;
+  color: #1678e8;
+  font-size: 24px;
+}
+
+.about-logo span {
+  display: block;
+  font-size: 10px;
+  color: #72809a;
+  margin-top: 2px;
+}
+
+.about-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.about-navbar button {
+  border: none;
+  background: #1478df;
+  color: white;
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.about-navbar button:hover {
+  background: #075fc0;
+  transform: translateY(-2px);
+}
+
+.about-navbar button.active {
+  background: #d8efff;
+  color: #1478df;
+}
+
+.about-signin {
+  border: none;
+  background: #1478df;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.about-signin:hover {
+  background: #075fc0;
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.about-hero {
+  width: 100%;
+  min-height: 460px;
+  padding: 55px 5%;
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: 45px;
+  align-items: center;
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(63, 173, 255, 0.22),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #eef8ff,
+      #ffffff
+    );
+}
+
+.hero-left {
+  max-width: 720px;
+}
+
+.small-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #1478df;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+
+.small-title span {
+  width: 120px;
+  height: 2px;
+  background: #5aa7ed;
+}
+
+.hero-left h1 {
+  font-size: clamp(42px, 5vw, 67px);
+  line-height: 1.02;
+  margin: 0 0 22px;
+  color: #102e60;
+  font-weight: 800;
+}
+
+.hero-left h1 span {
+  color: #1478df;
+}
+
+.hero-left > p {
+  max-width: 690px;
+  color: #52627a;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.hero-stat-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.hero-stat {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #dceaf7;
+  border-radius: 14px;
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(31, 99, 161, 0.08);
+}
+
+.hero-stat strong {
+  display: block;
+  color: #1478df;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.hero-stat span {
+  color: #60718a;
+  font-size: 12px;
+}
+
+.hero-right {
+  display: flex;
+  justify-content: center;
+}
+
+.hospital-card {
+  width: min(100%, 560px);
+  min-height: 350px;
+  border-radius: 35px;
+  padding: 45px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.96),
+      rgba(221,243,255,0.92)
+    );
+  box-shadow: 0 20px 50px rgba(23, 103, 173, 0.15);
+  border: 1px solid #d7e9f8;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hospital-card::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(20, 120, 223, 0.08);
+  top: -80px;
+  right: -70px;
+}
+
+.hospital-building {
+  font-size: 100px;
+  margin-bottom: 15px;
+}
+
+.hospital-card h2 {
+  color: #10366d;
+  font-size: 31px;
+  margin: 0 0 12px;
+}
+
+.hospital-card p {
+  color: #63748c;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 400px;
+  margin: auto;
+}
+
+.hospital-badge {
+  display: inline-block;
+  margin-top: 25px;
+  background: white;
+  color: #1267c7;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-weight: 700;
+  box-shadow: 0 5px 20px rgba(40, 105, 160, 0.1);
+}
+
+
+/* =========================================================
+   MISSION / VISION / VALUES
+   ========================================================= */
+
+.about-cards {
+  width: 92%;
+  margin: 25px auto 45px;
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-info-card {
+  min-height: 255px;
+  padding: 27px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 8px 30px rgba(26, 79, 126, 0.07);
+  border: 1px solid #e4edf6;
+}
+
+.mission-card {
+  background: linear-gradient(145deg, #eef8ff, #ffffff);
+}
+
+.vision-card {
+  background: linear-gradient(145deg, #ecfffb, #ffffff);
+}
+
+.values-card {
+  background: linear-gradient(145deg, #fff2f8, #ffffff);
+}
+
+.commitment-card {
+  background: linear-gradient(145deg, #f4f1ff, #ffffff);
+}
+
+.info-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: rgba(255,255,255,0.8);
+  margin-bottom: 16px;
+}
+
+.about-info-card h3 {
+  margin: 0;
+  color: #183969;
+  font-size: 20px;
+}
+
+.about-info-card p {
+  color: #60718a;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.blue-line,
+.green-line,
+.pink-line,
+.purple-line {
+  width: 48px;
+  height: 2px;
+  margin: 10px 0 15px;
+}
+
+.blue-line {
+  background: #1681e8;
+}
+
+.green-line {
+  background: #16bda2;
+}
+
+.pink-line {
+  background: #ed4c96;
+}
+
+.purple-line {
+  background: #6d68e9;
+}
+
+.values-card ul {
+  padding: 0;
+  margin: 15px 0 0;
+  list-style: none;
+}
+
+.values-card li {
+  color: #5c6e85;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.values-card li::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  background: #f23b91;
+  color: white;
+  border-radius: 50%;
+  font-size: 11px;
+}
+
+.care-image-card {
+  min-height: 255px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #d9f1ff, #ffffff);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(26, 79, 126, 0.07);
+}
+
+.heart-image {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  box-shadow: 0 15px 40px rgba(31, 96, 157, 0.12);
+}
+
+.care-text {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  text-align: right;
+}
+
+.care-text h3 {
+  color: #173d75;
+  margin: 0;
+}
+
+.care-text p {
+  margin: 5px 0;
+  color: #3266a0;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   HOSPITAL INFORMATION
+   ========================================================= */
+
+.hospital-information {
+  width: 92%;
+  margin: 0 auto 35px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(26, 79, 126, 0.07);
+  border: 1px solid #e4edf6;
+  overflow: hidden;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 23px 28px 12px;
+}
+
+.section-heading span {
+  font-size: 25px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #183969;
+}
+
+.section-heading div {
+  width: 45px;
+  height: 2px;
+  background: #1478df;
+  margin-left: 4px;
+}
+
+.hospital-details {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.contact-item {
+  min-height: 145px;
+  padding: 27px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border-right: 1px solid #e3ebf4;
+}
+
+.contact-item:last-child {
+  border-right: none;
+}
+
+.contact-icon {
+  min-width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f8ff;
+  font-size: 23px;
+}
+
+.contact-item h3 {
+  margin: 0 0 9px;
+  color: #213d67;
+  font-size: 17px;
+}
+
+.contact-link,
+.contact-text {
+  color: #687992;
+  font-size: 15px;
+  line-height: 1.6;
+  text-decoration: none;
+  margin: 0;
+  word-break: break-word;
+}
+
+.contact-link:hover {
+  color: #1478df;
+  text-decoration: underline;
+}
+
+.contact-text {
+  margin: 0;
+}
+
+
+/* =========================================================
+   DEVELOPER SECTION
+   ========================================================= */
+
+.developer-section {
+  width: 92%;
+  margin: 0 auto 35px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 20px;
+}
+
+.developer-card {
+  min-height: 205px;
+  padding: 28px;
+  border-radius: 22px;
+  background: white;
+  border: 1px solid #e4edf6;
+  box-shadow: 0 8px 30px rgba(26, 79, 126, 0.07);
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.developer-photo {
+  width: 125px;
+  height: 125px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #e9f5ff, #d8edff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+}
+
+.developer-label {
+  display: block;
+  color: #1478df;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.developer-content h2 {
+  margin: 0;
+  font-size: 27px;
+  color: #173b70;
+}
+
+.developer-content p {
+  margin: 7px 0 12px;
+  color: #65758b;
+  font-size: 14px;
+}
+
+.linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: #0969c7;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.linkedin-link:hover {
+  text-decoration: underline;
+}
+
+.linkedin-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #0969c7;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.linkedin-url {
+  font-weight: 600;
+}
+
+.developer-content em {
+  display: block;
+  margin-top: 12px;
+  color: #8995a7;
+  font-size: 13px;
+}
+
+.appointment-card {
+  min-height: 205px;
+  border-radius: 22px;
+  padding: 30px;
+  background: linear-gradient(
+    135deg,
+    #0d72df,
+    #1b92e8
+  );
+  color: white;
+  box-shadow: 0 12px 35px rgba(20, 120, 223, 0.2);
+  display: flex;
+  align-items: center;
+}
+
+.appointment-card h2 {
+  font-size: 28px;
+  margin: 0 0 10px;
+  line-height: 1.15;
+}
+
+.appointment-card p {
+  color: rgba(255,255,255,0.88);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.appointment-card button {
+  border: none;
+  background: white;
+  color: #1266c3;
+  padding: 13px 21px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.appointment-card button span {
+  margin-left: 15px;
+  font-size: 18px;
+}
+
+.appointment-card button:hover {
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.about-footer {
+  min-height: 180px;
+  padding: 35px 5%;
+  background: linear-gradient(
+    135deg,
+    #082a65,
+    #06499d
+  );
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  position: relative;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: white;
+  color: #0874db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.footer-brand h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.footer-brand p {
+  margin: 3px 0;
+  color: #b9d5f7;
+  font-size: 11px;
+}
+
+.footer-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.footer-navigation button {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.footer-navigation button:hover {
+  color: #8bd4ff;
+}
+
+.footer-social {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.footer-social a {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 50%;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.footer-social a:hover {
+  background: white;
+  color: #086bd0;
+}
+
+.footer-copy {
+  grid-column: 1 / -1;
+  text-align: right;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 15px;
+}
+
+.footer-copy p {
+  margin: 3px 0;
+  color: #c4d8f2;
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .about-header {
+    padding: 0 2%;
+  }
+
+  .about-navbar {
+    gap: 8px;
+  }
+
+  .about-navbar button {
+    padding: 9px 16px;
+  }
+
+  .about-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hospital-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .developer-section {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+@media (max-width: 800px) {
+
+  .about-header {
+    height: auto;
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .about-logo {
+    min-width: auto;
+  }
+
+  .about-navbar {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .about-signin {
+    margin-left: auto;
+  }
+
+  .about-hero {
+    grid-template-columns: 1fr;
+    padding: 45px 5%;
+  }
+
+  .hero-stat-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hospital-details {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-item {
+    border-right: none;
+    border-bottom: 1px solid #e3ebf4;
+  }
+
+  .contact-item:last-child {
+    border-bottom: none;
+  }
+
+  .developer-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .linkedin-link {
+    justify-content: center;
+  }
+
+  .about-footer {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-brand,
+  .footer-social {
+    justify-content: center;
+  }
+
+  .footer-navigation {
+    flex-wrap: wrap;
+  }
+
+  .footer-copy {
+    text-align: center;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+
+  .about-navbar {
+    gap: 6px;
+  }
+
+  .about-navbar button {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .about-signin {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  .hero-left h1 {
+    font-size: 39px;
+  }
+
+  .hero-stat-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hospital-card {
+    padding: 30px 20px;
+  }
+
+  .developer-card {
+    padding: 20px;
+  }
+
+  .developer-photo {
+    width: 100px;
+    height: 100px;
+  }
+
+}

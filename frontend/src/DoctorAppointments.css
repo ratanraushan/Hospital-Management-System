@@ -1,0 +1,581 @@
+/* =========================================================
+   DOCTOR APPOINTMENTS PAGE
+   Scoped ONLY to .doctor-appointments-container
+========================================================= */
+
+.doctor-appointments-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 42px 60px;
+    box-sizing: border-box;
+
+    background: #f6f8fc;
+    color: #1f2937;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.doctor-appointments-container .doctor-appointments-header {
+    width: 100%;
+    margin-bottom: 25px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.doctor-appointments-container .doctor-page-eyebrow {
+    margin: 0 0 7px;
+
+    color: #0866d9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.doctor-appointments-container .doctor-appointments-header h1 {
+    margin: 0 0 7px;
+
+    color: #111827;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.doctor-appointments-container .doctor-appointments-header p:last-child {
+    margin: 0;
+
+    color: #8a94a6;
+    font-size: 14px;
+}
+
+/* =========================================================
+   DOCTOR ID
+========================================================= */
+
+.doctor-appointments-container .doctor-id-display {
+    padding: 11px 16px;
+
+    border-radius: 9px;
+
+    background: #eaf2ff;
+    color: #0866d9;
+
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.doctor-appointments-container .doctor-id-display strong {
+    margin-left: 5px;
+}
+
+/* =========================================================
+   TRANSFER SUCCESS
+========================================================= */
+
+.doctor-appointments-container .transfer-success-message {
+    margin-bottom: 20px;
+
+    padding: 13px 16px;
+
+    border: 1px solid #bbf7d0;
+    border-radius: 9px;
+
+    background: #ecfdf3;
+    color: #15803d;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   APPOINTMENT LIST
+========================================================= */
+
+.doctor-appointments-container .appointments-list {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* =========================================================
+   DOCTOR APPOINTMENT CARD
+========================================================= */
+
+.doctor-appointments-container .appointment-card {
+    width: 100%;
+    padding: 23px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #e8edf4;
+    border-radius: 15px;
+
+    background: white;
+
+    box-shadow:
+        0 3px 12px rgba(15, 23, 42, 0.04);
+
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.doctor-appointments-container .appointment-card:hover {
+    box-shadow:
+        0 8px 22px rgba(15, 23, 42, 0.07);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   CARD HEADER
+========================================================= */
+
+.doctor-appointments-container .appointment-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid #eef2f7;
+}
+
+.doctor-appointments-container .appointment-card-header h3 {
+    margin: 0 0 5px;
+
+    color: #1f2937;
+    font-size: 17px;
+}
+
+.doctor-appointments-container .patient-id {
+    color: #8a94a6;
+    font-size: 13px;
+}
+
+.doctor-appointments-container .patient-id strong {
+    color: #0866d9;
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.doctor-appointments-container .appointment-status {
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.doctor-appointments-container .appointment-status.confirmed {
+    background: #e8f7ee;
+    color: #168044;
+}
+
+.doctor-appointments-container .appointment-status.completed {
+    background: #e8f7ee;
+    color: #168044;
+}
+
+.doctor-appointments-container .appointment-status.pending {
+    background: #fff4d6;
+    color: #8a6500;
+}
+
+.doctor-appointments-container .appointment-status.rejected {
+    background: #fdecec;
+    color: #c33a3a;
+}
+
+.doctor-appointments-container .appointment-status.cancelled {
+    background: #eef2f7;
+    color: #64748b;
+}
+
+/* =========================================================
+   DETAILS
+========================================================= */
+
+.doctor-appointments-container .appointment-details {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+    padding: 21px 0;
+}
+
+.doctor-appointments-container .appointment-detail {
+    min-width: 0;
+}
+
+.doctor-appointments-container .detail-label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #8a94a6;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.doctor-appointments-container .detail-value {
+    display: block;
+
+    color: #1f2937;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   REASON
+========================================================= */
+
+.doctor-appointments-container .appointment-reason {
+    padding-top: 16px;
+
+    border-top: 1px solid #eef2f7;
+}
+
+.doctor-appointments-container .appointment-reason p,
+.doctor-appointments-container .appointment-notes p {
+    margin: 0;
+
+    color: #4b5563;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   NOTES
+========================================================= */
+
+.doctor-appointments-container .appointment-notes {
+    margin-top: 16px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid #eef2f7;
+}
+
+/* =========================================================
+   TRANSFER STATUS
+========================================================= */
+
+.doctor-appointments-container .transfer-requested-box {
+    margin-top: 18px;
+
+    padding: 13px 15px;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+
+    background: #eff6ff;
+    color: #1d4ed8;
+
+    font-size: 13px;
+}
+
+.doctor-appointments-container .transfer-requested-box p {
+    margin: 5px 0 0;
+
+    color: #475569;
+    font-size: 12px;
+}
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.doctor-appointments-container .appointment-actions {
+    margin-top: 22px;
+
+    padding-top: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+    gap: 10px;
+
+    border-top: 1px solid #eef2f7;
+}
+
+/* =========================================================
+   COMPLETE BUTTON
+========================================================= */
+
+.doctor-appointments-container .complete-appointment-button {
+    border: none;
+
+    padding: 11px 20px;
+
+    border-radius: 8px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.doctor-appointments-container .complete-appointment-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.doctor-appointments-container .complete-appointment-button:disabled {
+    background: #94a3b8;
+
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================================
+   TRANSFER BUTTON
+========================================================= */
+
+.doctor-appointments-container .transfer-request-button {
+    border: 1px solid #2563eb;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    background: white;
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.doctor-appointments-container .transfer-request-button:hover {
+    background: #eff6ff;
+}
+
+.doctor-appointments-container .transfer-request-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   COMPLETED MESSAGE
+========================================================= */
+
+.doctor-appointments-container .completed-message {
+    padding: 10px 16px;
+
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+
+    background: #dcfce7;
+    color: #15803d;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.doctor-appointments-container .no-appointments {
+    width: 100%;
+    min-height: 380px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border: 1px solid #e8edf4;
+    border-radius: 15px;
+
+    background: white;
+}
+
+.doctor-appointments-container .no-appointments-icon {
+    width: 70px;
+    height: 70px;
+
+    margin-bottom: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background: #eaf2ff;
+
+    font-size: 34px;
+}
+
+.doctor-appointments-container .no-appointments h2 {
+    margin: 0 0 8px;
+
+    color: #1f2937;
+    font-size: 20px;
+}
+
+.doctor-appointments-container .no-appointments p {
+    margin: 0;
+
+    color: #8a94a6;
+    font-size: 13px;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.doctor-appointments-container .doctor-appointments-loading {
+    min-height: 70vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.doctor-appointments-container .loading-icon {
+    margin-bottom: 12px;
+    font-size: 38px;
+}
+
+.doctor-appointments-container .doctor-appointments-loading h3 {
+    margin: 0 0 7px;
+}
+
+.doctor-appointments-container .doctor-appointments-loading p {
+    margin: 0;
+    color: #8a94a6;
+}
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.doctor-appointments-container .doctor-appointments-error {
+    min-height: 70vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.doctor-appointments-container .error-icon {
+    margin-bottom: 10px;
+    font-size: 38px;
+}
+
+.doctor-appointments-container .doctor-appointments-error h3 {
+    margin: 0 0 8px;
+}
+
+.doctor-appointments-container .doctor-appointments-error p {
+    margin: 0;
+
+    color: #c33a3a;
+    font-size: 13px;
+}
+
+.doctor-appointments-container .retry-button {
+    margin-top: 15px;
+
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #0866d9;
+    color: white;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .doctor-appointments-container {
+        padding: 30px;
+    }
+
+    .doctor-appointments-container .appointment-details {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .doctor-appointments-container {
+        padding: 22px 16px 40px;
+    }
+
+    .doctor-appointments-container .doctor-appointments-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .doctor-appointments-container .appointment-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .doctor-appointments-container .appointment-details {
+        grid-template-columns: 1fr;
+    }
+
+    .doctor-appointments-container .appointment-actions {
+        justify-content: flex-start;
+    }
+}

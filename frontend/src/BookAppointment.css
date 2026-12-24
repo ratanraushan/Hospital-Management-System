@@ -1,0 +1,569 @@
+/* =========================================================
+   MEDCARE - BOOK APPOINTMENT PAGE
+   ========================================================= */
+
+.appointment-page {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 42px 48px 60px;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.appointment-header {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 34px;
+}
+
+.appointment-label {
+    color: #0b63ce;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.appointment-header h1 {
+    margin: 0;
+    color: #123b73;
+    font-size: 42px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.appointment-header p {
+    margin: 12px 0 0;
+    max-width: 850px;
+    color: #6f7c8c;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.appointment-avatar {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaf4ff;
+    border-radius: 15px;
+
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+/* =========================================================
+   MAIN APPOINTMENT CARD
+   ========================================================= */
+
+.appointment-card {
+    width: 100%;
+    min-height: 400px;
+
+    display: grid;
+    grid-template-columns: 31% 69%;
+    gap: 30px;
+
+    padding: 30px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        135deg,
+        #0878dc 0%,
+        #0b63ce 50%,
+        #0758bf 100%
+    );
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 18px 45px rgba(11, 99, 206, 0.18),
+        0 4px 12px rgba(11, 99, 206, 0.10);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* subtle decorative glow */
+
+.appointment-card::before {
+    content: "";
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    top: -150px;
+    right: -100px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    pointer-events: none;
+}
+
+.appointment-card::after {
+    content: "";
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    bottom: -150px;
+    left: -100px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    pointer-events: none;
+}
+
+/* =========================================================
+   APPOINTMENT DETAILS - LEFT BOX
+   ========================================================= */
+
+.appointment-card-title {
+    min-width: 0;
+    min-height: 335px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 35px 25px;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08);
+
+    position: relative;
+    z-index: 2;
+}
+
+.appointment-title-icon {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaf4ff;
+    border-radius: 18px;
+
+    font-size: 31px;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 7px 18px rgba(11, 99, 206, 0.10);
+}
+
+.appointment-card-title h2 {
+    margin: 0;
+
+    color: #123b73;
+
+    font-size: 25px;
+    line-height: 1.2;
+
+    font-weight: 800;
+}
+
+.appointment-card-title p {
+    margin: 14px 0 0;
+
+    color: #718096;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.appointment-card-title strong {
+    color: #0b63ce;
+    font-weight: 800;
+}
+
+/* =========================================================
+   FORM - RIGHT SIDE
+   ========================================================= */
+
+.appointment-form {
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 20px;
+
+    align-content: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================================
+   FORM FIELDS
+   ========================================================= */
+
+.appointment-field {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.appointment-field label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    line-height: 1.3;
+
+    font-weight: 700;
+}
+
+.appointment-field input,
+.appointment-field textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    background: #ffffff;
+
+    color: #26384d;
+
+    font-family: inherit;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.appointment-field input {
+    height: 52px;
+
+    padding: 0 15px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+}
+
+.appointment-field textarea {
+    min-height: 120px;
+
+    padding: 15px;
+
+    resize: vertical;
+
+    border-radius: 13px;
+
+    font-size: 14px;
+
+    line-height: 1.55;
+}
+
+.appointment-field input::placeholder,
+.appointment-field textarea::placeholder {
+    color: #9aa6b5;
+}
+
+.appointment-field input:focus,
+.appointment-field textarea:focus {
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.20);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   DATE / TIME INPUT ICONS
+   ========================================================= */
+
+.appointment-field input[type="date"],
+.appointment-field input[type="time"] {
+    color: #39495b;
+    cursor: pointer;
+}
+
+.appointment-field input[type="date"]::-webkit-calendar-picker-indicator,
+.appointment-field input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+/* =========================================================
+   REASON - FULL WIDTH
+   ========================================================= */
+
+.appointment-field-full {
+    grid-column: 1 / -1;
+}
+
+/* =========================================================
+   IMPORTANT INFORMATION
+   ========================================================= */
+
+.appointment-info {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 16px 18px;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    border-left: 4px solid #0b63ce;
+
+    border-radius: 12px;
+
+    color: #64748b;
+
+    font-size: 13px;
+    line-height: 1.55;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.07);
+}
+
+.appointment-info strong {
+    flex-shrink: 0;
+
+    color: #123b73;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.appointment-info span {
+    min-width: 0;
+}
+
+/* =========================================================
+   PAYMENT BUTTON
+   ========================================================= */
+
+.appointment-actions {
+    grid-column: 1 / -1;
+
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 2px;
+}
+
+.appointment-actions button {
+    min-width: 225px;
+    height: 50px;
+
+    padding: 0 24px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    color: #0b63ce;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.12);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.appointment-actions button:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    background: #f5faff;
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.16);
+}
+
+.appointment-actions button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.appointment-actions button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .appointment-page {
+        padding: 35px 28px 50px;
+    }
+
+    .appointment-header h1 {
+        font-size: 36px;
+    }
+
+    .appointment-card {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .appointment-card-title {
+        min-height: 220px;
+    }
+
+    .appointment-form {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .appointment-page {
+        padding: 25px 18px 40px;
+    }
+
+    .appointment-header {
+        margin-bottom: 25px;
+    }
+
+    .appointment-header h1 {
+        font-size: 30px;
+    }
+
+    .appointment-header p {
+        font-size: 14px;
+    }
+
+    .appointment-avatar {
+        width: 44px;
+        height: 44px;
+        font-size: 21px;
+    }
+
+    .appointment-card {
+        padding: 18px;
+        border-radius: 19px;
+    }
+
+    .appointment-card-title {
+        min-height: 200px;
+        padding: 25px 18px;
+    }
+
+    .appointment-card-title h2 {
+        font-size: 22px;
+    }
+
+    .appointment-form {
+        grid-template-columns: 1fr;
+        row-gap: 17px;
+    }
+
+    .appointment-field-full,
+    .appointment-info,
+    .appointment-actions {
+        grid-column: 1;
+    }
+
+    .appointment-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .appointment-actions {
+        justify-content: stretch;
+    }
+
+    .appointment-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 450px) {
+
+    .appointment-page {
+        padding: 20px 13px 35px;
+    }
+
+    .appointment-header {
+        display: block;
+    }
+
+    .appointment-avatar {
+        display: none;
+    }
+
+    .appointment-header h1 {
+        font-size: 27px;
+    }
+
+    .appointment-label {
+        font-size: 11px;
+    }
+
+    .appointment-card {
+        padding: 14px;
+    }
+
+    .appointment-field input {
+        height: 48px;
+    }
+
+    .appointment-field textarea {
+        min-height: 110px;
+    }
+}
