@@ -33,7 +33,10 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://athletic-simplicity-production-2c87fa60.up.railway.app"
+})
 public class AuthController {
 
     private static final Logger logger =
@@ -56,18 +59,13 @@ public class AuthController {
         this.userRepository = userRepository;
     }
 
-    // =========================================
     // NORMAL LOGIN
-    // =========================================
-
     @PostMapping("/login")
     public ResponseEntity<?> login(
             @RequestBody LoginRequest request) {
 
         try {
-
-            LoginResponse response =
-                    authService.login(request);
+            LoginResponse response = authService.login(request);
 
             if (response != null) {
                 return ResponseEntity.ok(response);
@@ -81,7 +79,6 @@ public class AuthController {
                     ));
 
         } catch (Exception e) {
-
             logger.error("Normal login failed:", e);
 
             return ResponseEntity
@@ -90,18 +87,13 @@ public class AuthController {
         }
     }
 
-    // =========================================
     // ADMIN MFA SETUP
-    // =========================================
-
     @PostMapping("/admin/mfa/setup")
     public ResponseEntity<?> setupAdminMfa(
             @RequestBody Map<String, String> request) {
 
         try {
-
             String challengeToken = request.get("challengeToken");
-
             User admin = getAdminFromChallenge(challengeToken);
 
             if (adminMfaService.isMfaEnabled(admin.getId())) {
@@ -117,7 +109,6 @@ public class AuthController {
                     );
 
             Map<String, Object> response = new HashMap<>();
-
             response.put("message", "Authenticator setup generated.");
             response.put("secret", setup.getSecret());
             response.put("otpauthUri", setup.getOtpauthUri());
@@ -125,7 +116,6 @@ public class AuthController {
             return ResponseEntity.ok(response);
 
         } catch (Exception e) {
-
             logger.error("Admin MFA setup failed:", e);
 
             return ResponseEntity
@@ -137,16 +127,12 @@ public class AuthController {
         }
     }
 
-    // =========================================
     // CONFIRM ADMIN MFA SETUP
-    // =========================================
-
     @PostMapping("/admin/mfa/confirm")
     public ResponseEntity<?> confirmAdminMfa(
             @RequestBody Map<String, String> request) {
 
         try {
-
             if (request == null) {
                 return ResponseEntity.badRequest().body(
                         Map.of("message", "Invalid MFA request.")
@@ -167,14 +153,12 @@ public class AuthController {
 
             User admin = getAdminFromChallenge(challengeToken);
 
-            boolean confirmed =
-                    adminMfaService.confirmSetup(
-                            admin.getId(),
-                            code
-                    );
+            boolean confirmed = adminMfaService.confirmSetup(
+                    admin.getId(),
+                    code
+            );
 
             if (!confirmed) {
-
                 logger.warn(
                         "Admin MFA confirmation rejected for user ID {}.",
                         admin.getId()
@@ -192,17 +176,13 @@ public class AuthController {
             userRepository.save(admin);
 
             List<String> recoveryCodes =
-                    adminMfaService.generateRecoveryCodes(
-                            admin.getId()
-                    );
+                    adminMfaService.generateRecoveryCodes(admin.getId());
 
             Map<String, Object> response = new HashMap<>();
-
             response.put(
                     "message",
                     "Admin authenticator MFA enabled successfully."
             );
-
             response.put("recoveryCodes", recoveryCodes);
 
             logger.info(
@@ -213,9 +193,6 @@ public class AuthController {
             return ResponseEntity.ok(response);
 
         } catch (Exception e) {
-
-            // Log the actual error in the Spring Boot terminal.
-            // Never log the challenge token, secret or OTP.
             logger.error(
                     "Admin MFA confirmation failed: {}",
                     e.getMessage(),
@@ -231,29 +208,21 @@ public class AuthController {
         }
     }
 
-    // =========================================
     // VERIFY ADMIN MFA DURING LOGIN
-    // =========================================
-
     @PostMapping("/admin/mfa/verify")
     public ResponseEntity<?> verifyAdminMfa(
             @RequestBody Map<String, String> request) {
 
         try {
-
             String challengeToken = request.get("challengeToken");
             String code = request.get("code");
 
             LoginResponse response =
-                    authService.verifyAdminMfa(
-                            challengeToken,
-                            code
-                    );
+                    authService.verifyAdminMfa(challengeToken, code);
 
             return ResponseEntity.ok(response);
 
         } catch (Exception e) {
-
             logger.error("Admin MFA verification failed:", e);
 
             return ResponseEntity
@@ -265,10 +234,7 @@ public class AuthController {
         }
     }
 
-    // =========================================
     // VALIDATE ADMIN MFA CHALLENGE
-    // =========================================
-
     private User getAdminFromChallenge(String challengeToken) {
 
         if (challengeToken == null || challengeToken.isBlank()) {
@@ -301,33 +267,25 @@ public class AuthController {
         return admin;
     }
 
-    // =========================================
     // PATIENT REGISTRATION
-    // =========================================
-
     @PostMapping("/register")
     public ResponseEntity<?> registerPatient(
             @RequestBody RegisterRequest request) {
 
         try {
-
-            String patientId =
-                    authService.registerPatient(request);
+            String patientId = authService.registerPatient(request);
 
             Map<String, Object> response = new HashMap<>();
-
             response.put(
                     "message",
                     "Patient registration successful"
             );
-
             response.put("patientId", patientId);
             response.put("role", "Patient");
 
             return ResponseEntity.ok(response);
 
         } catch (RuntimeException e) {
-
             logger.error("Patient registration failed:", e);
 
             return ResponseEntity
@@ -336,16 +294,12 @@ public class AuthController {
         }
     }
 
-    // =========================================
     // GOOGLE LOGIN
-    // =========================================
-
     @PostMapping("/google")
     public ResponseEntity<?> googleLogin(
             @RequestBody Map<String, String> request) {
 
         try {
-
             String idToken = request.get("idToken");
 
             if (idToken == null || idToken.isBlank()) {
@@ -357,13 +311,10 @@ public class AuthController {
                         ));
             }
 
-            LoginResponse response =
-                    authService.googleLogin(idToken);
-
+            LoginResponse response = authService.googleLogin(idToken);
             return ResponseEntity.ok(response);
 
         } catch (JwtException e) {
-
             logger.error("Google ID token verification failed:", e);
 
             return ResponseEntity
@@ -374,7 +325,6 @@ public class AuthController {
                     ));
 
         } catch (RuntimeException e) {
-
             logger.error("Google login failed:", e);
 
             return ResponseEntity
@@ -385,7 +335,6 @@ public class AuthController {
                     ));
 
         } catch (Exception e) {
-
             logger.error("Unexpected Google login error:", e);
 
             return ResponseEntity
@@ -397,29 +346,21 @@ public class AuthController {
         }
     }
 
-    // =========================================
     // FORGOT PASSWORD - SEND OTP
-    // =========================================
-
     @PostMapping("/forgot-password")
     public ResponseEntity<?> forgotPassword(
             @Valid @RequestBody ForgotPasswordRequest request) {
 
         try {
-
-            String message =
-                    authService.sendPasswordResetOtp(
-                            request.getEmail(),
-                            request.getUsername(),
-                            request.getRole()
-                    );
-
-            return ResponseEntity.ok(
-                    Map.of("message", message)
+            String message = authService.sendPasswordResetOtp(
+                    request.getEmail(),
+                    request.getUsername(),
+                    request.getRole()
             );
 
-        } catch (Exception e) {
+            return ResponseEntity.ok(Map.of("message", message));
 
+        } catch (Exception e) {
             logger.error("Forgot password request failed:", e);
 
             return ResponseEntity
@@ -431,37 +372,26 @@ public class AuthController {
         }
     }
 
-    // =========================================
     // VERIFY PASSWORD RESET OTP
-    // =========================================
-
     @PostMapping("/verify-otp")
     public ResponseEntity<?> verifyOtp(
             @Valid @RequestBody VerifyOtpRequest request) {
 
         try {
-
-            String resetToken =
-                    authService.verifyPasswordResetOtp(
-                            request.getEmail(),
-                            request.getUsername(),
-                            request.getRole(),
-                            request.getOtp()
-                    );
-
-            Map<String, String> response = new HashMap<>();
-
-            response.put(
-                    "message",
-                    "OTP verified successfully"
+            String resetToken = authService.verifyPasswordResetOtp(
+                    request.getEmail(),
+                    request.getUsername(),
+                    request.getRole(),
+                    request.getOtp()
             );
 
+            Map<String, String> response = new HashMap<>();
+            response.put("message", "OTP verified successfully");
             response.put("resetToken", resetToken);
 
             return ResponseEntity.ok(response);
 
         } catch (RuntimeException e) {
-
             logger.error("OTP verification failed:", e);
 
             return ResponseEntity
@@ -470,31 +400,23 @@ public class AuthController {
         }
     }
 
-    // =========================================
     // RESET PASSWORD
-    // =========================================
-
     @PostMapping("/reset-password")
     public ResponseEntity<?> resetPassword(
             @Valid @RequestBody ResetPasswordRequest request) {
 
         try {
-
-            String message =
-                    authService.resetPassword(
-                            request.getEmail(),
-                            request.getUsername(),
-                            request.getRole(),
-                            request.getResetToken(),
-                            request.getNewPassword()
-                    );
-
-            return ResponseEntity.ok(
-                    Map.of("message", message)
+            String message = authService.resetPassword(
+                    request.getEmail(),
+                    request.getUsername(),
+                    request.getRole(),
+                    request.getResetToken(),
+                    request.getNewPassword()
             );
 
-        } catch (RuntimeException e) {
+            return ResponseEntity.ok(Map.of("message", message));
 
+        } catch (RuntimeException e) {
             logger.error("Password reset failed:", e);
 
             return ResponseEntity
@@ -503,29 +425,21 @@ public class AuthController {
         }
     }
 
-    // =========================================
     // RESEND OTP
-    // =========================================
-
     @PostMapping("/resend-otp")
     public ResponseEntity<?> resendOtp(
             @Valid @RequestBody ForgotPasswordRequest request) {
 
         try {
-
-            String message =
-                    authService.sendPasswordResetOtp(
-                            request.getEmail(),
-                            request.getUsername(),
-                            request.getRole()
-                    );
-
-            return ResponseEntity.ok(
-                    Map.of("message", message)
+            String message = authService.sendPasswordResetOtp(
+                    request.getEmail(),
+                    request.getUsername(),
+                    request.getRole()
             );
 
-        } catch (Exception e) {
+            return ResponseEntity.ok(Map.of("message", message));
 
+        } catch (Exception e) {
             logger.error("Resend OTP failed:", e);
 
             return ResponseEntity
