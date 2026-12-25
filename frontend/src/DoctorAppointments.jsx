@@ -7,7 +7,7 @@ import React, {
 import "./DoctorAppointments.css";
 
 const API_URL =
-  "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments";
+  "https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments";
 
 const DoctorAppointments = () => {
 

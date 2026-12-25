@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import "./DoctorPrescriptions.css";
 
-const API_BASE = "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api";
+const API_BASE = "https://hospital-management-system-production-e9d93f53.up.railway.app/api";
 
 const EMPTY_FORM = {
   diagnosis: "",

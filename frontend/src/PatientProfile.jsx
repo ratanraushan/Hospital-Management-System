@@ -19,7 +19,7 @@ function PatientProfile() {
 
         try {
             const response = await fetch(
-                `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/patients/patient/${patientId}`
+                `https://hospital-management-system-production-e9d93f53.up.railway.app/api/patients/patient/${patientId}`
             );
 
             if (!response.ok) {
@@ -68,7 +68,7 @@ function PatientProfile() {
 
         try {
             const response = await fetch(
-                `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/patients/patient/${patientId}`,
+                `https://hospital-management-system-production-e9d93f53.up.railway.app/api/patients/patient/${patientId}`,
                 {
                     method: "PUT",
                     headers: {
