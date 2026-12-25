@@ -66,10 +66,23 @@ const DoctorDashboard = () => {
         throw new Error("Doctor ID not found. Please login again.");
       }
 
+      // GET SAVED JWT TOKEN
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        throw new Error("Authentication token not found. Please login again.");
+      }
+
+      // FETCH DOCTOR APPOINTMENTS WITH JWT AUTHORIZATION
       const response = await fetch(
         `https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments/doctor/${encodeURIComponent(
           doctorId
-        )}`
+        )}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
       );
 
       if (!response.ok) {
@@ -96,10 +109,16 @@ const DoctorDashboard = () => {
               };
             }
 
+            // FETCH PATIENT DETAILS WITH JWT AUTHORIZATION
             const patientResponse = await fetch(
               `https://hospital-management-system-production-e9d93f53.up.railway.app/api/patients/patient/${encodeURIComponent(
                 appointment.patientId
-              )}`
+              )}`,
+              {
+                headers: {
+                  Authorization: `Bearer ${token}`
+                }
+              }
             );
 
             if (!patientResponse.ok) {

@@ -26,21 +26,26 @@ public class SecurityConfig {
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
+
         CorsConfiguration config = new CorsConfiguration();
 
-       
-config.setAllowedOrigins(List.of(
-    "http://localhost:5173",
-    "https://athletic-simplicity-production-2c87fa60.up.railway.app",
-    "https://hospital-management-system-phi-kohl.vercel.app"
-));
-
+        config.setAllowedOrigins(List.of(
+            "http://localhost:5173",
+            "https://athletic-simplicity-production-2c87fa60.up.railway.app",
+            "https://hospital-management-system-phi-kohl.vercel.app"
+        ));
 
         config.setAllowedMethods(List.of(
-            "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "OPTIONS"
         ));
 
         config.setAllowedHeaders(List.of("*"));
+
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
@@ -59,10 +64,20 @@ config.setAllowedOrigins(List.of(
             .csrf(csrf -> csrf.disable())
             .cors(cors -> {})
             .sessionManagement(session ->
-                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                session.sessionCreationPolicy(
+                    SessionCreationPolicy.STATELESS
+                )
+            )
             .authorizeHttpRequests(auth -> auth
+
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
                 .requestMatchers("/api/auth/**").permitAll()
+
+                // Public doctor directory: read-only
+                .requestMatchers(HttpMethod.GET, "/api/doctors").permitAll()
+
+                // All remaining endpoints require authentication
                 .anyRequest().authenticated()
             )
             .httpBasic(httpBasic -> httpBasic.disable())
