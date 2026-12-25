@@ -2,8 +2,10 @@
 package com.hospital.managment.config;
 
 import java.io.IOException;
+import java.util.List;
 
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -13,14 +15,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import com.hospital.managment.service.JwtService;
 
 import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.JwtException;
-
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
-import java.util.List;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -45,39 +43,51 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             String token = header.substring(7);
 
             try {
+                // Only ACCESS tokens are allowed for normal authentication.
+                // Admin MFA challenge tokens must not authenticate API requests.
+                if (!jwtService.isTokenValid(token)) {
+                    rejectToken(response);
+                    return;
+                }
+
                 Claims claims = jwtService.extractClaims(token);
 
                 String username = claims.getSubject();
                 String role = claims.get("role", String.class);
 
-                if (username != null && role != null
-                        && SecurityContextHolder.getContext()
-                                .getAuthentication() == null) {
+                if (username == null || username.isBlank()
+                        || role == null || role.isBlank()) {
+                    rejectToken(response);
+                    return;
+                }
+
+                if (SecurityContextHolder.getContext().getAuthentication() == null) {
 
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
                                     username,
                                     null,
                                     List.of(new SimpleGrantedAuthority(
-                                            "ROLE_" + role.toUpperCase()
-                                    ))
-                            );
+                                            "ROLE_" + role.toUpperCase())));
 
                     SecurityContextHolder.getContext()
                             .setAuthentication(authentication);
                 }
 
-            } catch (JwtException | IllegalArgumentException exception) {
+            } catch (Exception exception) {
                 SecurityContextHolder.clearContext();
-                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                response.setContentType("application/json");
-                response.getWriter().write(
-                        "{\"message\":\"Invalid or expired JWT token\"}"
-                );
+                rejectToken(response);
                 return;
             }
         }
 
         filterChain.doFilter(request, response);
+    }
+
+    private void rejectToken(HttpServletResponse response) throws IOException {
+        response.setStatus(HttpStatus.UNAUTHORIZED.value());
+        response.setContentType("application/json");
+        response.getWriter().write(
+                "{\"message\":\"Invalid or expired JWT token\"}");
     }
 }
