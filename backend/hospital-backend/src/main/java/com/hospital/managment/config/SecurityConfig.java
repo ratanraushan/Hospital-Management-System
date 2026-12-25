@@ -28,10 +28,13 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
 
-       config.setAllowedOrigins(List.of(
+       
+config.setAllowedOrigins(List.of(
     "http://localhost:5173",
-    "https://athletic-simplicity-production-2c87fa60.up.railway.app"
+    "https://athletic-simplicity-production-2c87fa60.up.railway.app",
+    "https://hospital-management-system-phi-kohl.vercel.app"
 ));
+
 
         config.setAllowedMethods(List.of(
             "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
