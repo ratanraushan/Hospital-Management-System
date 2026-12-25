@@ -104,7 +104,7 @@ function AdminDashboard() {
         try {
 
             const response = await fetch(
-                "http://localhost:8080/api/patients"
+                "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/patients"
             );
 
             if (!response.ok) {
@@ -147,7 +147,7 @@ function AdminDashboard() {
         try {
 
             const response = await fetch(
-                "http://localhost:8080/api/appointments"
+                "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments"
             );
 
             if (!response.ok) {
@@ -191,7 +191,7 @@ function AdminDashboard() {
         try {
 
             const response = await fetch(
-                "http://localhost:8080/api/doctors"
+                "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors"
             );
 
             if (!response.ok) {
@@ -284,7 +284,7 @@ function AdminDashboard() {
         try {
 
             const response = await fetch(
-                `http://localhost:8080/api/patients/${id}`,
+                `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/patients/${id}`,
                 {
                     method: "DELETE"
                 }
@@ -364,7 +364,7 @@ function AdminDashboard() {
         try {
 
             const response = await fetch(
-                `http://localhost:8080/api/patients/${editingPatient.id}`,
+                `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/patients/${editingPatient.id}`,
                 {
                     method: "PUT",
 
@@ -697,7 +697,7 @@ function AdminDashboard() {
         try {
 
             const response = await fetch(
-                `http://localhost:8080/api/appointments/${editingAppointment.id}`,
+                `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments/${editingAppointment.id}`,
                 {
                     method: "PUT",
 
@@ -802,7 +802,7 @@ function AdminDashboard() {
         try {
 
             const response = await fetch(
-                `http://localhost:8080/api/appointments/${id}/status`,
+                `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments/${id}/status`,
                 {
                     method: "PUT",
 
@@ -894,7 +894,7 @@ function AdminDashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:8080/api/appointments/${id}/transfer-decision`,
+                `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments/${id}/transfer-decision`,
                 {
                     method: "PUT",
                     headers: {
@@ -949,7 +949,7 @@ function AdminDashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:8080/api/appointments/${appointmentId}/transfer-doctor`,
+                `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments/${appointmentId}/transfer-doctor`,
                 {
                     method: "PUT",
                     headers: {
@@ -1106,9 +1106,9 @@ function AdminDashboard() {
             const url =
                 editingDoctor
 
-                    ? `http://localhost:8080/api/doctors/${editingDoctor.id}`
+                    ? `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors/${editingDoctor.id}`
 
-                    : "http://localhost:8080/api/doctors";
+                    : "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors";
 
 
             const method =
@@ -1235,7 +1235,7 @@ function AdminDashboard() {
 
             const response =
                 await fetch(
-                    `http://localhost:8080/api/doctors/${id}`,
+                    `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors/${id}`,
                     {
                         method: "DELETE"
                     }

@@ -43,7 +43,7 @@ function DoctorProfile() {
       }
 
       const response = await fetch(
-        "http://localhost:8080/api/doctors"
+        "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors"
       );
 
       if (!response.ok) {
@@ -126,7 +126,7 @@ function DoctorProfile() {
       setMessage("");
 
       const response = await fetch(
-        `http://localhost:8080/api/doctors/${doctor.id}`,
+        `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors/${doctor.id}`,
         {
           method: "PUT",
           headers: {

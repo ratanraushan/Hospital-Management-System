@@ -20,7 +20,7 @@ function MyAppointments() {
         try {
 
             const response = await fetch(
-                `http://localhost:8080/api/appointments/patient/${patientId}`
+                `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments/patient/${patientId}`
             );
 
             if (!response.ok) {
@@ -62,7 +62,7 @@ function MyAppointments() {
         try {
 
             const response = await fetch(
-                `http://localhost:8080/api/appointments/${id}`,
+                `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments/${id}`,
                 {
                     method: "DELETE"
                 }

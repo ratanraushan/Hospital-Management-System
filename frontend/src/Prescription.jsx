@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import jsPDF from "jspdf";
 import "./Prescription.css";
 
-const API_BASE = "http://localhost:8080/api";
+const API_BASE = "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api";
 
 function Prescription() {
   const [prescriptions, setPrescriptions] = useState([]);

@@ -64,7 +64,7 @@ function BookAppointment() {
         }
 
         const url =
-            `http://localhost:8080/api/payment/create-order?patientId=${encodeURIComponent(
+            `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/payment/create-order?patientId=${encodeURIComponent(
                 patientId
             )}`;
 
@@ -132,7 +132,7 @@ function BookAppointment() {
         }
 
         const response = await fetch(
-            "http://localhost:8080/api/payment/verify",
+            "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/payment/verify",
             {
                 method: "POST",
 
@@ -188,7 +188,7 @@ function BookAppointment() {
 
     const saveAppointment = async () => {
         const appointmentResponse = await fetch(
-            "http://localhost:8080/api/appointments",
+            "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments",
             {
                 method: "POST",
 

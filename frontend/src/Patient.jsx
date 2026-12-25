@@ -17,7 +17,7 @@ function Patient() {
 
   const [editingId, setEditingId] = useState(null);
 
-  const API_URL = "http://localhost:8080/api/patients";
+  const API_URL = "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/patients";
 
   // ============================
   // GET ALL PATIENTS

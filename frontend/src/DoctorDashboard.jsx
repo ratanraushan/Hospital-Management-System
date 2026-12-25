@@ -67,7 +67,7 @@ const DoctorDashboard = () => {
       }
 
       const response = await fetch(
-        `http://localhost:8080/api/appointments/doctor/${encodeURIComponent(
+        `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/appointments/doctor/${encodeURIComponent(
           doctorId
         )}`
       );
@@ -97,7 +97,7 @@ const DoctorDashboard = () => {
             }
 
             const patientResponse = await fetch(
-              `http://localhost:8080/api/patients/patient/${encodeURIComponent(
+              `http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/patients/patient/${encodeURIComponent(
                 appointment.patientId
               )}`
             );

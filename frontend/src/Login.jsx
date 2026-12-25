@@ -7,7 +7,7 @@ import PatientRegister from "./PatientRegister";
 import DoctorRegister from "./DoctorRegister";
 import ForgotPassword from "./ForgotPassword";
 
-const API = "http://localhost:8080/api/auth";
+const API = "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/auth";
 
 const GOOGLE_CLIENT_ID =
     "290778367172-g2fjhldae0m9k4fd1376qd8ncho94rdh.apps.googleusercontent.com";
@@ -80,7 +80,7 @@ function Login({ onLoginSuccess }) {
 
             try {
                 const doctorResponse = await fetch(
-                    "http://localhost:8080/api/doctors",
+                    "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors",
                     {
                         headers: {
                             Authorization: `Bearer ${data.token}`

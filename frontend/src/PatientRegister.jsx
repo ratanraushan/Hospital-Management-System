@@ -62,7 +62,7 @@ function PatientRegister({ onBackToLogin }) {
         try {
 
             const response = await fetch(
-                "http://localhost:8080/api/auth/register",
+                "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/auth/register",
                 {
                     method: "POST",
 

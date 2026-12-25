@@ -10,7 +10,7 @@ function Doctors() {
     const loadDoctors = async () => {
       try {
         const response = await fetch(
-          "http://localhost:8080/api/doctors"
+          "http://https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors"
         );
 
         if (!response.ok) {

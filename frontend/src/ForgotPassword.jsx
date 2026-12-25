@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 
-const API = "http://localhost:8080/api/auth";
+const API = "https://hospital-management-system-production-e9d93f53.up.railway.app/api/auth";
 
 function ForgotPassword({ onBackToLogin }) {
 
