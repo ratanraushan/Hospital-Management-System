@@ -1,15 +1,7 @@
+
 /* =========================================================
    MEDCARE HOME PAGE CSS
    SAFE / SCOPED VERSION
-
-   IMPORTANT:
-   All home-page styles are scoped with .hospital-page
-   so they do NOT affect:
-   - Doctor Dashboard
-   - Doctor Appointments
-   - Doctor Prescriptions
-   - Patient Dashboard
-   - Patient pages
 ========================================================= */
 
 * {
@@ -28,126 +20,85 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-
-/* =========================================================
-   HOME PAGE MAIN CONTAINER
-========================================================= */
-
 .hospital-page {
   min-height: 100vh;
   background: #f7fbff;
   color: #172033;
 }
 
-
 /* =========================================================
-   NAVIGATION BAR
+   NAVIGATION
 ========================================================= */
 
 .hospital-page .navbar {
-  height: 75px;
+  min-height: 75px;
   width: 100%;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  padding: 0 8%;
-
+  gap: 20px;
+  padding: 12px 8%;
   background: #ffffff;
-
   border-bottom: 1px solid #e8eef5;
 }
-
-
-/* Logo */
 
 .hospital-page .logo {
   display: flex;
   align-items: center;
-
   gap: 8px;
-
   font-size: 23px;
   font-weight: 700;
-
   color: #1264d6;
-
   white-space: nowrap;
 }
-
-
-/* Navigation links */
 
 .hospital-page .nav-links {
   display: flex;
   align-items: center;
-
-  gap: 35px;
+  justify-content: center;
+  gap: 18px;
 }
 
 .hospital-page .nav-links a {
   text-decoration: none;
-
   color: #4b5563;
-
   font-size: 15px;
-
-  transition: color 0.2s ease;
+  transition: color .2s ease;
 }
 
 .hospital-page .nav-links a:hover {
   color: #1264d6;
 }
 
-
-/* Sign In / Login button */
-
 .hospital-page .login-btn {
   border: none;
-
   background: #1264d6;
-
   color: #ffffff;
-
   padding: 11px 25px;
-
   border-radius: 8px;
-
   cursor: pointer;
-
   font-size: 14px;
   font-weight: 600;
-
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+  transition: background .2s ease, transform .2s ease;
+  white-space: nowrap;
 }
 
 .hospital-page .login-btn:hover {
   background: #0e55b8;
-
   transform: translateY(-1px);
 }
 
-
 /* =========================================================
-   HERO SECTION
+   HERO
 ========================================================= */
 
 .hospital-page .hero {
   min-height: 560px;
-
   padding: 80px 8%;
-
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
   gap: 70px;
-
   background:
     radial-gradient(
       circle at 85% 30%,
@@ -157,134 +108,80 @@ body {
     #f7fbff;
 }
 
-
-/* Hero left content */
-
 .hospital-page .hero-content {
   max-width: 650px;
 }
 
-
-/* Small heading */
-
 .hospital-page .small-title {
   margin: 0 0 15px;
-
   color: #1264d6;
-
   font-size: 13px;
-
   font-weight: 700;
-
   letter-spacing: 2px;
 }
 
-
-/* Main heading */
-
 .hospital-page .hero h1 {
   margin: 0 0 25px;
-
   font-size: 58px;
-
   line-height: 1.1;
-
   font-weight: 700;
-
   color: #172033;
 }
-
-
-/* Highlighted heading text */
 
 .hospital-page .hero h1 span {
   color: #1264d6;
 }
 
-
-/* Hero paragraph */
-
 .hospital-page .hero-text {
   margin: 0;
-
   max-width: 570px;
-
   color: #64748b;
-
   font-size: 17px;
-
   line-height: 1.7;
 }
 
-
-/* =========================================================
-   HERO BUTTONS
-========================================================= */
-
 .hospital-page .hero-buttons {
   display: flex;
-
+  flex-wrap: wrap;
   gap: 15px;
-
   margin-top: 30px;
 }
-
-
-/* Both buttons */
 
 .hospital-page .primary-btn,
 .hospital-page .secondary-btn {
   padding: 14px 25px;
-
   border-radius: 9px;
-
   font-size: 15px;
-
   font-weight: 600;
-
   cursor: pointer;
-
   transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease,
+    transform .2s ease;
 }
-
-
-/* Primary button */
 
 .hospital-page .primary-btn {
   border: none;
-
   background: #1264d6;
-
   color: #ffffff;
 }
 
 .hospital-page .primary-btn:hover {
   background: #0e55b8;
-
   transform: translateY(-1px);
 }
 
-
-/* Secondary button */
-
 .hospital-page .secondary-btn {
   background: #ffffff;
-
   border: 1px solid #cbd5e1;
-
   color: #334155;
 }
 
 .hospital-page .secondary-btn:hover {
   border-color: #1264d6;
-
   color: #1264d6;
 }
-
 
 /* =========================================================
    HERO CARD
@@ -292,80 +189,48 @@ body {
 
 .hospital-page .hero-card {
   width: 350px;
-
   flex: 0 0 350px;
-
   padding: 35px;
-
   background: #ffffff;
-
   border-radius: 22px;
-
-  box-shadow:
-    0 20px 50px rgba(30, 80, 130, 0.12);
-
+  box-shadow: 0 20px 50px rgba(30, 80, 130, .12);
   text-align: center;
 }
 
-
-/* Doctor icon */
-
 .hospital-page .doctor-icon {
   margin-bottom: 15px;
-
   font-size: 80px;
 }
 
-
-/* Hero card heading */
-
 .hospital-page .hero-card h3 {
   margin: 0 0 10px;
-
   font-size: 24px;
-
   color: #172033;
 }
 
-
-/* Hero card paragraph */
-
 .hospital-page .hero-card p {
   margin: 0;
-
   color: #64748b;
-
   line-height: 1.6;
 }
 
-
-/* =========================================================
-   STATISTICS INSIDE HERO CARD
-========================================================= */
-
 .hospital-page .stats {
   display: flex;
-
   justify-content: space-between;
-
+  gap: 12px;
   margin-top: 30px;
-
   padding-top: 20px;
-
   border-top: 1px solid #e5e7eb;
 }
 
 .hospital-page .stats div {
   display: flex;
-
   flex-direction: column;
-
   gap: 5px;
 }
 
 .hospital-page .stats strong {
   color: #1264d6;
-
   font-size: 20px;
 }
 
@@ -373,140 +238,552 @@ body {
   color: #64748b;
 }
 
-
 /* =========================================================
-   SERVICES SECTION
+   EXISTING GENERIC SERVICES SECTION
 ========================================================= */
 
 .hospital-page .services {
   padding: 90px 8%;
-
   background: #ffffff;
-
   text-align: center;
 }
 
-
-/* Services heading */
-
 .hospital-page .services h2 {
   margin: 0 0 45px;
-
   font-size: 38px;
-
   color: #172033;
 }
 
-
-/* Services grid */
-
 .hospital-page .service-grid {
   display: grid;
-
-  grid-template-columns: repeat(4, 1fr);
-
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
 }
 
-
-/* Individual service */
-
 .hospital-page .service-card {
   padding: 30px 22px;
-
   border: 1px solid #e5edf5;
-
   border-radius: 15px;
-
   background: #ffffff;
-
   text-align: left;
-
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    transform .3s ease,
+    box-shadow .3s ease;
 }
 
 .hospital-page .service-card:hover {
   transform: translateY(-7px);
-
-  box-shadow:
-    0 15px 35px rgba(30, 80, 130, 0.1);
+  box-shadow: 0 15px 35px rgba(30, 80, 130, .1);
 }
-
-
-/* Service icon */
 
 .hospital-page .service-icon {
   margin-bottom: 20px;
-
   font-size: 35px;
 }
 
-
-/* Service title */
-
 .hospital-page .service-card h3 {
   margin: 0 0 12px;
-
   color: #172033;
 }
 
-
-/* Service description */
-
 .hospital-page .service-card p {
   margin: 0;
-
   color: #64748b;
-
   line-height: 1.6;
 }
 
-
 /* =========================================================
-   FOOTER
+   EXISTING FOOTER
 ========================================================= */
 
 .hospital-page footer {
   padding: 40px 8%;
-
   background: #101828;
-
   color: #ffffff;
 }
 
 .hospital-page footer p {
   margin: 12px 0 0;
-
   color: #98a2b3;
 }
 
-
-/* Copyright */
-
 .hospital-page .copyright {
   margin-top: 25px;
-
   font-size: 13px;
 }
 
+/* =========================================================
+   HOMEPAGE CONTENT
+========================================================= */
+
+.hospital-page .home-features,
+.hospital-page .home-how-it-works {
+  padding: 76px 8%;
+  background: #ffffff;
+}
+
+.hospital-page .home-how-it-works {
+  background: #f7fbff;
+}
+
+.hospital-page .home-section-heading {
+  max-width: 760px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.hospital-page .home-eyebrow {
+  margin: 0 0 10px;
+  color: #1264d6;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.hospital-page .home-section-heading h2,
+.hospital-page .home-why-copy h2 {
+  margin: 0 0 12px;
+  color: #172033;
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.hospital-page .home-section-heading > p:last-child {
+  margin: 0;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* PLATFORM FEATURE CARDS */
+
+.hospital-page .home-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hospital-page .home-feature-card,
+.hospital-page .home-process-card {
+  position: relative;
+  min-width: 0;
+  padding: 26px 22px;
+  border: 1px solid #e5edf5;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(30, 80, 130, .05);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.hospital-page .home-feature-card:hover,
+.hospital-page .home-process-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(30, 80, 130, .10);
+}
+
+.hospital-page .home-feature-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #eaf3ff;
+  font-size: 27px;
+}
+
+.hospital-page .home-feature-card h3,
+.hospital-page .home-process-card h3 {
+  margin: 0 0 10px;
+  color: #172033;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.hospital-page .home-feature-card p,
+.hospital-page .home-process-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* HOW MEDCARE WORKS */
+
+.hospital-page .home-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.hospital-page .home-process-card {
+  padding: 30px 25px;
+}
+
+.hospital-page .home-step-number {
+  position: absolute;
+  top: 22px;
+  right: 23px;
+  color: #c5dcfa;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+/* WHY CHOOSE MEDCARE */
+
+.hospital-page .home-why-medcare {
+  margin: 0 8% 76px;
+  padding: 38px 42px;
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: center;
+  gap: 35px;
+  border: 1px solid #d6e7ff;
+  border-radius: 20px;
+  background: linear-gradient(
+    110deg,
+    #eaf4ff 0%,
+    #f8fbff 100%
+  );
+}
+
+.hospital-page .home-why-illustration {
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: #ffffff;
+  font-size: 82px;
+  box-shadow: 0 8px 22px rgba(30, 80, 130, .08);
+}
+
+.hospital-page .home-why-copy > p:not(.home-eyebrow) {
+  max-width: 780px;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.hospital-page .home-why-copy ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 22px;
+  margin: 22px 0 25px;
+  padding: 0;
+  list-style: none;
+}
+
+.hospital-page .home-why-copy li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hospital-page .home-why-copy li span {
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #1264d6;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
 
 /* =========================================================
-   TABLET RESPONSIVE
+   FUTURE DEVELOPMENT ROADMAP
 ========================================================= */
+
+.hospital-page .home-roadmap {
+  padding: 76px 8%;
+  background: #f7fbff;
+}
+
+.hospital-page .home-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.hospital-page .home-roadmap-card {
+  min-width: 0;
+  padding: 26px 23px;
+  border: 1px solid #e3edf8;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(30, 80, 130, .05);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.hospital-page .home-roadmap-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(30, 80, 130, .10);
+}
+
+.hospital-page .home-roadmap-icon {
+  margin-bottom: 14px;
+  font-size: 32px;
+}
+
+.hospital-page .home-roadmap-status {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #fff4dc;
+  color: #986000;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hospital-page .home-roadmap-card h3 {
+  margin: 0 0 10px;
+  color: #172033;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.hospital-page .home-roadmap-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   ONGOING DEVELOPMENT SECTION
+========================================================= */
+
+.hospital-page .home-development {
+  padding: 75px 8%;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 45px;
+  background: #ffffff;
+}
+
+.hospital-page .home-development-content h2 {
+  margin: 0 0 15px;
+  color: #172033;
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+.hospital-page .home-development-content > p:not(.home-eyebrow) {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hospital-page .home-development-points {
+  display: grid;
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.hospital-page .home-development-points div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #344054;
+  font-size: 14px;
+}
+
+.hospital-page .home-development-points span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e7f5ed;
+  color: #16834a;
+  font-weight: 800;
+}
+
+.hospital-page .home-development-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 11px 16px;
+  border: 1px solid #d9e9fb;
+  border-radius: 8px;
+  background: #f2f8ff;
+  color: #1264d6;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hospital-page .home-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 4px #dcfce7;
+}
+
+.hospital-page .home-development-visual {
+  padding: 35px 27px;
+  border: 1px solid #dceafa;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    #edf6ff,
+    #ffffff
+  );
+  text-align: center;
+}
+
+.hospital-page .home-development-symbol {
+  margin-bottom: 15px;
+  font-size: 60px;
+}
+
+.hospital-page .home-development-visual h3 {
+  margin: 0 0 10px;
+  color: #172033;
+  font-size: 22px;
+}
+
+.hospital-page .home-development-visual p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.hospital-page .home-development-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.hospital-page .home-development-tags span {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #dceafa;
+  color: #1264d6;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.hospital-page .home-footer {
+  padding: 42px 8% 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 25px;
+  background: #101828;
+  color: #ffffff;
+}
+
+.hospital-page .home-footer h2 {
+  margin: 0 0 9px;
+  color: #ffffff;
+  font-size: 23px;
+}
+
+.hospital-page .home-footer p {
+  color: #c1cad8;
+  line-height: 1.6;
+}
+
+.hospital-page .home-footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: flex-start;
+}
+
+.hospital-page .home-footer-contact strong {
+  margin-bottom: 3px;
+}
+
+.hospital-page .home-footer-contact button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c1cad8;
+  font: inherit;
+  cursor: pointer;
+}
+
+.hospital-page .home-footer-contact button:hover {
+  color: #ffffff;
+}
+
+.hospital-page .home-footer .home-footer-bottom {
+  grid-column: 1 / -1;
+  margin: 10px 0 0;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  font-size: 12px;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .hospital-page .hero {
+    gap: 35px;
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .hospital-page .hero h1 {
+    font-size: 48px;
+  }
+
+  .hospital-page .home-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hospital-page .home-why-medcare {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+
+  .hospital-page .home-roadmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hospital-page .home-development {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (max-width: 900px) {
 
   .hospital-page .nav-links {
-    display: none;
+    gap: 10px;
   }
 
   .hospital-page .hero {
     flex-direction: column;
-
     text-align: center;
-
     padding: 65px 7%;
   }
 
@@ -523,24 +800,26 @@ body {
     justify-content: center;
   }
 
+  .hospital-page .hero-card {
+    width: 100%;
+    max-width: 390px;
+    flex: 0 1 auto;
+  }
+
   .hospital-page .service-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-
-/* =========================================================
-   MOBILE RESPONSIVE
-========================================================= */
-
-@media (max-width: 600px) {
+@media (max-width: 700px) {
 
   .hospital-page .navbar {
-    padding: 0 5%;
+    flex-wrap: wrap;
+    padding: 12px 5%;
   }
 
-  .hospital-page .login-btn {
-    padding: 10px 16px;
+  .hospital-page .nav-links {
+    display: none;
   }
 
   .hospital-page .hero {
@@ -548,59 +827,104 @@ body {
   }
 
   .hospital-page .hero h1 {
-    font-size: 40px;
+    font-size: clamp(34px, 9vw, 42px);
   }
 
   .hospital-page .hero-card {
     width: 100%;
-
     max-width: 350px;
-
-    flex-basis: auto;
+    padding: 28px 22px;
   }
 
-  .hospital-page .service-grid {
+  .hospital-page .home-features,
+  .hospital-page .home-how-it-works {
+    padding: 55px 5%;
+  }
+
+  .hospital-page .home-section-heading h2,
+  .hospital-page .home-why-copy h2 {
+    font-size: 28px;
+  }
+
+  .hospital-page .home-process-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hospital-page .home-why-medcare {
+    margin: 0 5% 55px;
+    padding: 25px 20px;
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hospital-page .home-why-illustration {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto;
+    font-size: 58px;
+  }
+
+  .hospital-page .home-why-copy ul {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .hospital-page .home-why-copy .primary-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .hospital-page .home-roadmap {
+    padding: 55px 5%;
+  }
+
+  .hospital-page .home-development {
+    padding: 55px 5%;
+    gap: 28px;
+  }
+
+  .hospital-page .home-development-content h2 {
+    font-size: 28px;
+  }
+
+  .hospital-page .home-development-visual {
+    padding: 28px 20px;
+  }
+
+  .hospital-page .home-footer {
+    grid-template-columns: 1fr;
+    padding: 35px 5% 18px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .hospital-page .home-feature-grid,
+  .hospital-page .service-grid,
+  .hospital-page .home-roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hospital-page .home-feature-card {
+    padding: 23px 20px;
   }
 
   .hospital-page .hero-buttons {
     flex-direction: column;
-
     align-items: center;
   }
 
   .hospital-page .primary-btn,
   .hospital-page .secondary-btn {
     width: 100%;
-
     max-width: 300px;
   }
-  /* =========================================================
-   PUBLIC TOP NAVIGATION BUTTONS
-   ========================================================= */
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
+  .hospital-page .stats {
+    gap: 8px;
+  }
 
-.public-nav-button {
-  border: none;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  padding: 5px 0;
-  transition: 0.25s ease;
-}
-
-.public-nav-button:hover {
-  color: #1769e0;
-}
-
-.public-nav-button.active {
-  color: #1769e0;
-  font-weight: 700;
-}
+  .hospital-page .stats strong {
+    font-size: 18px;
+  }
 }

@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 import Login from "./Login";
@@ -132,7 +133,7 @@ function App() {
         setDoctorsError("");
 
         const response = await fetch(
-         "https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors"
+          "https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors"
         );
 
         if (!response.ok) {
@@ -553,7 +554,7 @@ function App() {
 
   /* =========================================================
      HOME PAGE
-     DO NOT CHANGE
+     ENHANCED PUBLIC LANDING PAGE
   ========================================================= */
 
   if (publicPage === "home") {
@@ -561,6 +562,8 @@ function App() {
       <div className="hospital-page">
 
         <PublicNavbar />
+
+        {/* HERO SECTION */}
 
         <section className="hero">
 
@@ -648,6 +651,514 @@ function App() {
           </div>
 
         </section>
+
+        {/* PLATFORM FEATURES */}
+
+        <section
+          className="home-features"
+          aria-labelledby="home-features-title"
+        >
+          <div className="home-section-heading">
+            <p className="home-eyebrow">
+              YOUR HEALTHCARE, ORGANIZED
+            </p>
+
+            <h2 id="home-features-title">
+              Everything you need for better healthcare
+            </h2>
+
+            <p>
+              Manage the key steps of your care journey
+              through one convenient platform.
+            </p>
+          </div>
+
+          <div className="home-feature-grid">
+
+            <article className="home-feature-card">
+              <div className="home-feature-icon">📅</div>
+              <h3>Easy Appointment Booking</h3>
+              <p>
+                Share your concern, choose a preferred
+                date and time, and submit your appointment
+                request online.
+              </p>
+            </article>
+
+            <article className="home-feature-card">
+              <div className="home-feature-icon">👩‍⚕️</div>
+              <h3>Doctor Coordination</h3>
+              <p>
+                Our appointment workflow helps the admin
+                team review requests and assign an
+                appropriate doctor.
+              </p>
+            </article>
+
+            <article className="home-feature-card">
+              <div className="home-feature-icon">📋</div>
+              <h3>Digital Prescriptions</h3>
+              <p>
+                View and download prescriptions saved
+                by your doctor after your consultation.
+              </p>
+            </article>
+
+            <article className="home-feature-card">
+              <div className="home-feature-icon">🔒</div>
+              <h3>Personal Health Access</h3>
+              <p>
+                Access your appointment and prescription
+                information through your patient dashboard.
+              </p>
+            </article>
+
+          </div>
+        </section>
+
+        {/* HOW MEDCARE WORKS */}
+
+        <section
+          className="home-how-it-works"
+          aria-labelledby="home-process-title"
+        >
+          <div className="home-section-heading">
+            <p className="home-eyebrow">
+              A SIMPLE CARE JOURNEY
+            </p>
+
+            <h2 id="home-process-title">
+              How MEDCARE works
+            </h2>
+
+            <p>
+              From your first request to your digital
+              prescription, each step has a clear place.
+            </p>
+          </div>
+
+          <div className="home-process-grid">
+
+            <article className="home-process-card">
+              <span className="home-step-number">01</span>
+              <div className="home-feature-icon">🧑</div>
+              <h3>Book an appointment</h3>
+              <p>
+                Sign in as a patient, describe your concern,
+                and select your preferred appointment date
+                and time.
+              </p>
+            </article>
+
+            <article className="home-process-card">
+              <span className="home-step-number">02</span>
+              <div className="home-feature-icon">🗂️</div>
+              <h3>Admin reviews your request</h3>
+              <p>
+                The admin team reviews the request,
+                selects the department and doctor,
+                and confirms the appointment.
+              </p>
+            </article>
+
+            <article className="home-process-card">
+              <span className="home-step-number">03</span>
+              <div className="home-feature-icon">🩺</div>
+              <h3>Consult and access prescriptions</h3>
+              <p>
+                Meet your assigned doctor and access
+                the prescription once it has been saved
+                to your patient account.
+              </p>
+            </article>
+
+          </div>
+        </section>
+
+        {/* WHY CHOOSE MEDCARE */}
+
+        <section className="home-why-medcare">
+
+          <div
+            className="home-why-illustration"
+            aria-hidden="true"
+          >
+            🏥
+          </div>
+
+          <div className="home-why-copy">
+
+            <p className="home-eyebrow">
+              CARE MADE MORE CONVENIENT
+            </p>
+
+            <h2>
+              Why choose MEDCARE?
+            </h2>
+
+            <p>
+              MEDCARE brings appointment coordination,
+              doctor access and digital prescriptions
+              together in one easy-to-use hospital
+              management platform.
+            </p>
+
+            <ul>
+              <li>
+                <span>✓</span>
+                Convenient online appointment requests
+              </li>
+
+              <li>
+                <span>✓</span>
+                Clear appointment coordination
+              </li>
+
+              <li>
+                <span>✓</span>
+                Patient access to saved prescriptions
+              </li>
+
+              <li>
+                <span>✓</span>
+                Dedicated experiences for patients,
+                doctors and administrators
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              className="primary-btn"
+              onClick={() => setShowLogin(true)}
+            >
+              Get Started
+            </button>
+
+          </div>
+        </section>
+
+        {/* =========================================
+            FUTURE DEVELOPMENT ROADMAP
+        ========================================= */}
+
+        <section className="home-roadmap">
+
+          <div className="home-section-heading">
+
+            <p className="home-eyebrow">
+              WHAT'S COMING NEXT
+            </p>
+
+            <h2>
+              MEDCARE Future Development Scope
+            </h2>
+
+            <p>
+              Our development roadmap includes new
+              healthcare services, intelligent features
+              and improved hospital administration to
+              make MEDCARE a more comprehensive platform.
+            </p>
+
+          </div>
+
+          <div className="home-roadmap-grid">
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">🤖</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>AI Healthcare Assistant</h3>
+              <p>
+                An intelligent assistant to help users
+                navigate healthcare information and
+                platform services.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">🎥</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Video Consultation</h3>
+              <p>
+                Remote consultations between patients
+                and doctors through video communication.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">💊</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Medicine Reminders</h3>
+              <p>
+                Medication schedules and reminders to
+                help patients follow their prescribed
+                treatment.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">📁</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Electronic Health Records</h3>
+              <p>
+                Centralized access to patient healthcare
+                records and medical history.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">🧪</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Online Lab Reports</h3>
+              <p>
+                Digital laboratory report access through
+                the patient dashboard.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">🚨</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Emergency Assistance</h3>
+              <p>
+                Emergency support and assistance
+                request management.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">💵</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Reception & Cash Payments</h3>
+              <p>
+                Reception staff can record cash payments
+                and coordinate doctor assignments through
+                the admin workflow.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">🔄</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Patient Transfer Requests</h3>
+              <p>
+                Department transfer requests with
+                additional payment handling where
+                applicable.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">🚑</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Ambulance Requests</h3>
+              <p>
+                Allow patients or authorized users to
+                submit ambulance assistance requests.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">💳</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Medicine Cash & Online Payments</h3>
+              <p>
+                Support cash and online payment options
+                for medicine purchases.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">🧑‍⚕️</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Pharmacist Portal</h3>
+              <p>
+                Dedicated pharmacist login, medicine
+                billing and downloadable PDF bills.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">🌐</div>
+              <div className="home-roadmap-status">Optional</div>
+              <h3>AI Language Translator</h3>
+              <p>
+                AI-assisted language translation to
+                improve communication between patients
+                and healthcare staff.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">🧠</div>
+              <div className="home-roadmap-status">Optional</div>
+              <h3>AI Medicine Suggestions</h3>
+              <p>
+                Explore AI-assisted medicine information
+                and suggestions with qualified doctor
+                review.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">🛏️</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Patient Admission & Live Bed Status</h3>
+              <p>
+                Patient admission management with
+                real-time hospital bed availability
+                tracking.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">💼</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Employee Salary Management</h3>
+              <p>
+                Salary management for doctors,
+                receptionists and pharmacists.
+              </p>
+            </article>
+
+            <article className="home-roadmap-card">
+              <div className="home-roadmap-icon">📊</div>
+              <div className="home-roadmap-status">Planned</div>
+              <h3>Employee Attendance Management</h3>
+              <p>
+                Admin attendance monitoring and
+                exportable employee attendance reports.
+              </p>
+            </article>
+
+          </div>
+        </section>
+
+        {/* =========================================
+            ONGOING DEVELOPMENT
+        ========================================= */}
+
+        <section className="home-development">
+
+          <div className="home-development-content">
+
+            <p className="home-eyebrow">
+              OUR DEVELOPMENT JOURNEY
+            </p>
+
+            <h2>
+              Built Today. Improving for Tomorrow.
+            </h2>
+
+            <p>
+              MEDCARE is an evolving full-stack hospital
+              management project. Development continues
+              with a focus on better usability, responsive
+              design, reliable functionality, security
+              and new healthcare features.
+            </p>
+
+            <div className="home-development-points">
+
+              <div>
+                <span>✓</span>
+                Continuous feature development
+              </div>
+
+              <div>
+                <span>✓</span>
+                User interface and mobile experience improvements
+              </div>
+
+              <div>
+                <span>✓</span>
+                Backend functionality and API improvements
+              </div>
+
+              <div>
+                <span>✓</span>
+                Testing, bug fixing and maintenance
+              </div>
+
+            </div>
+
+            <div className="home-development-note">
+              <span className="home-live-dot"></span>
+              Project status: Ongoing Development
+            </div>
+
+          </div>
+
+          <div className="home-development-visual">
+
+            <div className="home-development-symbol">
+              ⚙️
+            </div>
+
+            <h3>
+              Always Evolving
+            </h3>
+
+            <p>
+              New ideas, improvements and features
+              are part of the MEDCARE development
+              journey.
+            </p>
+
+            <div className="home-development-tags">
+              <span>React</span>
+              <span>Spring Boot</span>
+              <span>MySQL</span>
+              <span>Full Stack</span>
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* FOOTER */}
+
+        <footer className="home-footer">
+
+          <div>
+            <h2>🏥 MEDCARE</h2>
+            <p>
+              Bringing your healthcare journey together
+              in one place.
+            </p>
+          </div>
+
+          <div className="home-footer-contact">
+            <strong>Explore MEDCARE</strong>
+
+            <button
+              type="button"
+              onClick={() => navigatePublic("services")}
+            >
+              Our Services
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigatePublic("doctors")}
+            >
+              Explore Doctors
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigatePublic("about")}
+            >
+              About Us
+            </button>
+          </div>
+
+          <p className="home-footer-bottom">
+            © {new Date().getFullYear()} MEDCARE.
+            All rights reserved.
+          </p>
+
+        </footer>
 
       </div>
     );
