@@ -247,10 +247,10 @@ function About() {
               <h3>Email Address</h3>
 
               <a
-                href="mailto:supportmedcarehospital@gmail.com"
+                href="mailto:supportmedcarehopital@gmail.com"
                 className="contact-link"
               >
-                supportmedcarehospital@gmail.com
+                supportmedcarehopital@gmail.com
               </a>
             </div>
 
@@ -268,10 +268,10 @@ function About() {
               <h3>Phone Number</h3>
 
               <a
-                href="tel:+919876543210"
+                href="tel:+919122314905"
                 className="contact-link"
               >
-                +91 98765 43210
+                +91 91223 14905
               </a>
             </div>
 
@@ -423,14 +423,14 @@ function About() {
           </a>
 
           <a
-            href="mailto:supportmedcarehospital@gmail.com"
+            href="mailto:supportmedcarehopital@gmail.com"
             aria-label="Email"
           >
             ✉
           </a>
 
           <a
-            href="tel:+919876543210"
+            href="tel:+919122314905"
             aria-label="Phone"
           >
             ☎

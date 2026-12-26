@@ -75,7 +75,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**").permitAll()
 
                 // Public doctor directory: read-only
-                .requestMatchers(HttpMethod.GET, "/api/doctors").permitAll()
+               .requestMatchers(HttpMethod.GET, "/api/doctors/public").permitAll()
 
                 // All remaining endpoints require authentication
                 .anyRequest().authenticated()

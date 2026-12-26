@@ -1,3 +1,4 @@
+
 package com.hospital.managment.controller;
 
 import com.hospital.managment.entity.Doctor;
@@ -6,11 +7,17 @@ import com.hospital.managment.repository.DoctorRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/doctors")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://hospital-management-system-phi-kohl.vercel.app"
+})
 public class DoctorController {
 
     private final DoctorRepository doctorRepository;
@@ -19,9 +26,39 @@ public class DoctorController {
         this.doctorRepository = doctorRepository;
     }
 
+    // =========================================
+    // PUBLIC DOCTOR DIRECTORY
+    // Does not expose email or phone
+    // =========================================
+
+    @GetMapping("/public")
+    public ResponseEntity<List<Map<String, Object>>> getPublicDoctors() {
+
+        List<Map<String, Object>> publicDoctors = new ArrayList<>();
+
+        List<Doctor> doctors = doctorRepository.findAll();
+
+        for (Doctor doctor : doctors) {
+
+            Map<String, Object> publicDoctor = new LinkedHashMap<>();
+
+            publicDoctor.put("id", doctor.getId());
+            publicDoctor.put("doctorId", doctor.getDoctorId());
+            publicDoctor.put("name", doctor.getName());
+            publicDoctor.put("specialization", doctor.getSpecialization());
+            publicDoctor.put("qualification", doctor.getQualification());
+            publicDoctor.put("experience", doctor.getExperience());
+            publicDoctor.put("availability", doctor.getAvailability());
+
+            publicDoctors.add(publicDoctor);
+        }
+
+        return ResponseEntity.ok(publicDoctors);
+    }
 
     // =========================================
     // GET ALL DOCTORS
+    // AUTHENTICATED ACCESS
     // =========================================
 
     @GetMapping
@@ -31,7 +68,6 @@ public class DoctorController {
                 doctorRepository.findAll()
         );
     }
-
 
     // =========================================
     // ADD DOCTOR
@@ -75,7 +111,6 @@ public class DoctorController {
 
         return ResponseEntity.ok(savedDoctor);
     }
-
 
     // =========================================
     // UPDATE DOCTOR
@@ -130,7 +165,6 @@ public class DoctorController {
 
         return ResponseEntity.ok(updatedDoctor);
     }
-
 
     // =========================================
     // DELETE DOCTOR

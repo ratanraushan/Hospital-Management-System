@@ -132,8 +132,12 @@ function App() {
         setDoctorsLoading(true);
         setDoctorsError("");
 
+        const API_BASE_URL = import.meta.env.DEV
+          ? "http://localhost:8080"
+          : "https://hospital-management-system-production-e9d93f53.up.railway.app";
+
         const response = await fetch(
-          "https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors"
+          `${API_BASE_URL}/api/doctors/public`
         );
 
         if (!response.ok) {

@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import "./Doctors.css";
 
@@ -9,8 +10,12 @@ function Doctors() {
   useEffect(() => {
     const loadDoctors = async () => {
       try {
+        const API_BASE_URL = import.meta.env.DEV
+          ? "http://localhost:8080"
+          : "https://hospital-management-system-production-e9d93f53.up.railway.app";
+
         const response = await fetch(
-          "https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors"
+          `${API_BASE_URL}/api/doctors/public`
         );
 
         if (!response.ok) {
@@ -29,7 +34,7 @@ function Doctors() {
           setDoctors([]);
         }
       } catch (err) {
-        console.error(err);
+        console.error("Doctor loading error:", err);
         setError(
           "Unable to load doctors from the MEDCARE database."
         );
@@ -59,21 +64,13 @@ function Doctors() {
 
         <div className="doctors-nav-links">
           <a href="/">Home</a>
+          <a href="/services">Services</a>
 
-          <a href="/services">
-            Services
-          </a>
-
-          <a
-            href="/doctors"
-            className="active"
-          >
+          <a href="/doctors" className="active">
             Doctors
           </a>
 
-          <a href="/about">
-            About
-          </a>
+          <a href="/about">About</a>
         </div>
 
         <a href="/login" className="nav-signin">
@@ -81,7 +78,6 @@ function Doctors() {
         </a>
 
       </nav>
-
 
       {/* ================= HERO ================= */}
 
@@ -147,16 +143,13 @@ function Doctors() {
             <span className="heart-icon">♡</span>
             <div>
               <strong>Professional Care</strong>
-              <small>
-                Your health is our priority
-              </small>
+              <small>Your health is our priority</small>
             </div>
           </div>
 
         </div>
 
       </section>
-
 
       {/* ================= SECTION TITLE ================= */}
 
@@ -186,7 +179,6 @@ function Doctors() {
 
       </section>
 
-
       {/* ================= DOCTORS ================= */}
 
       <section className="doctors-content">
@@ -194,9 +186,7 @@ function Doctors() {
         {loading && (
           <div className="doctor-page-status">
             <div className="status-icon">👨‍⚕️</div>
-
             <h3>Loading Doctors...</h3>
-
             <p>
               Please wait while we load doctors
               from the MEDCARE database.
@@ -204,39 +194,26 @@ function Doctors() {
           </div>
         )}
 
-
         {!loading && error && (
           <div className="doctor-page-status error">
-
             <div className="status-icon">⚠️</div>
-
             <h3>Unable to Load Doctors</h3>
-
             <p>{error}</p>
-
           </div>
         )}
-
 
         {!loading &&
           !error &&
           doctors.length === 0 && (
             <div className="doctor-page-status">
-
-              <div className="status-icon">
-                👨‍⚕️
-              </div>
-
+              <div className="status-icon">👨‍⚕️</div>
               <h3>No Doctors Available</h3>
-
               <p>
                 No doctor records are currently
                 available.
               </p>
-
             </div>
           )}
-
 
         {!loading &&
           !error &&
@@ -261,7 +238,7 @@ function Doctors() {
                   "Medical Professional";
 
                 const experience =
-                  doctor.experience ||
+                  doctor.experience ??
                   "Experienced Professional";
 
                 const initials = doctorName
@@ -295,24 +272,21 @@ function Doctors() {
 
                       <div className="doctor-availability">
                         <span></span>
-                        Available
+                        {doctor.availability ||
+                          "Availability not specified"}
                       </div>
 
                     </div>
-
 
                     {/* CARD BODY */}
 
                     <div className="doctor-card-body">
 
-                      <h2>
-                        {doctorName}
-                      </h2>
+                      <h2>{doctorName}</h2>
 
                       <div className="doctor-specialization">
                         {specialization}
                       </div>
-
 
                       <div className="doctor-details">
 
@@ -322,16 +296,10 @@ function Doctors() {
                           </span>
 
                           <div>
-                            <small>
-                              Qualification
-                            </small>
-
-                            <strong>
-                              {qualification}
-                            </strong>
+                            <small>Qualification</small>
+                            <strong>{qualification}</strong>
                           </div>
                         </div>
-
 
                         <div className="doctor-detail">
                           <span className="detail-icon">
@@ -339,77 +307,14 @@ function Doctors() {
                           </span>
 
                           <div>
-                            <small>
-                              Experience
-                            </small>
-
-                            <strong>
-                              {experience}
-                            </strong>
+                            <small>Experience</small>
+                            <strong>{experience}</strong>
                           </div>
                         </div>
-
-
-                        {doctor.email && (
-                          <div className="doctor-detail">
-                            <span className="detail-icon">
-                              ✉️
-                            </span>
-
-                            <div>
-                              <small>
-                                Email
-                              </small>
-
-                              <strong className="detail-email">
-                                {doctor.email}
-                              </strong>
-                            </div>
-                          </div>
-                        )}
-
-
-                        {doctor.phone && (
-                          <div className="doctor-detail">
-                            <span className="detail-icon">
-                              📞
-                            </span>
-
-                            <div>
-                              <small>
-                                Contact
-                              </small>
-
-                              <strong>
-                                {doctor.phone}
-                              </strong>
-                            </div>
-                          </div>
-                        )}
-
-
-                        {doctor.contactNumber && (
-                          <div className="doctor-detail">
-                            <span className="detail-icon">
-                              📞
-                            </span>
-
-                            <div>
-                              <small>
-                                Contact
-                              </small>
-
-                              <strong>
-                                {doctor.contactNumber}
-                              </strong>
-                            </div>
-                          </div>
-                        )}
 
                       </div>
 
                     </div>
-
 
                     {/* CARD FOOTER */}
 
@@ -435,25 +340,19 @@ function Doctors() {
               })}
 
             </div>
-
           )}
 
       </section>
-
 
       {/* ================= CTA ================= */}
 
       <section className="doctor-cta">
 
-        <div className="cta-icon">
-          👥
-        </div>
+        <div className="cta-icon">👥</div>
 
         <div className="cta-content">
 
-          <span>
-            YOUR HEALTH MATTERS
-          </span>
+          <span>YOUR HEALTH MATTERS</span>
 
           <h2>
             Ready to Take Care of Your Health?
@@ -477,34 +376,26 @@ function Doctors() {
 
       </section>
 
-
       {/* ================= FOOTER ================= */}
 
       <footer className="doctors-footer">
 
         <div className="footer-brand">
 
-          <div className="footer-logo">
-            🏥
-          </div>
+          <div className="footer-logo">🏥</div>
 
           <div>
             <strong>MEDCARE</strong>
-
-            <span>
-              Quality Healthcare Made Simple.
-            </span>
+            <span>Quality Healthcare Made Simple.</span>
           </div>
 
         </div>
 
         <div className="footer-links">
-
           <a href="/">Home</a>
           <a href="/services">Services</a>
           <a href="/doctors">Doctors</a>
           <a href="/about">About</a>
-
         </div>
 
         <div className="footer-copy">
