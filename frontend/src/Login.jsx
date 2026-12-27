@@ -6,8 +6,14 @@ import "./Login.css";
 import PatientRegister from "./PatientRegister";
 import DoctorRegister from "./DoctorRegister";
 import ForgotPassword from "./ForgotPassword";
+import AdminRegistration from "./AdminRegistration";
+const API_BASE_URL = import.meta.env.VITE_API_URL ||
+    (import.meta.env.DEV
+        ? "http://localhost:8080"
+        : "https://hospital-management-system-production-e9d93f53.up.railway.app");
 
-const API = "https://hospital-management-system-production-e9d93f53.up.railway.app/api/auth";
+const API = `${API_BASE_URL}/api/auth`;
+
 
 const GOOGLE_CLIENT_ID =
     "290778367172-g2fjhldae0m9k4fd1376qd8ncho94rdh.apps.googleusercontent.com";
@@ -26,6 +32,7 @@ function Login({ onLoginSuccess }) {
 
     const [showRegister, setShowRegister] = useState(false);
     const [showDoctorRegister, setShowDoctorRegister] = useState(false);
+    const [showAdminRegister, setShowAdminRegister] = useState(false);
     const [showForgotPassword, setShowForgotPassword] = useState(false);
 
     const [googleReady, setGoogleReady] = useState(false);
@@ -80,7 +87,7 @@ function Login({ onLoginSuccess }) {
 
             try {
                 const doctorResponse = await fetch(
-                    "https://hospital-management-system-production-e9d93f53.up.railway.app/api/doctors",
+                    `${API_BASE_URL}/api/doctors`,
                     {
                         headers: {
                             Authorization: `Bearer ${data.token}`
@@ -338,6 +345,7 @@ function Login({ onLoginSuccess }) {
                 return;
             }
 
+            // Check whether the selected role matches the Google account.
             const selectedRole = selectedRoleRef.current;
 
             if (
@@ -350,7 +358,34 @@ function Login({ onLoginSuccess }) {
                 return;
             }
 
+            // Admin Google login must complete MFA before access is granted.
+            if (data.mfaRequired) {
+                if (!data.mfaChallengeToken) {
+                    setErrorMessage(
+                        "The server did not return an MFA challenge."
+                    );
+                    return;
+                }
+
+                setChallengeToken(data.mfaChallengeToken);
+
+                const setupRequired = String(data.message || "")
+                    .toLowerCase()
+                    .includes("setup is required");
+
+                if (setupRequired) {
+                    await beginMfaSetup(data.mfaChallengeToken);
+                } else {
+                    setMfaCode("");
+                    setMfaStep("verify");
+                }
+
+                return;
+            }
+
+            // Patient and Doctor login, or Admin after MFA is not required.
             await saveLoginData(data);
+
         } catch (error) {
             console.error("Google login error:", error);
             setErrorMessage("Unable to connect to the MEDCARE server.");
@@ -448,6 +483,14 @@ function Login({ onLoginSuccess }) {
         return (
             <DoctorRegister
                 onBackToLogin={() => setShowDoctorRegister(false)}
+            />
+        );
+    }
+
+    if (showAdminRegister) {
+        return (
+            <AdminRegistration
+                onBackToLogin={() => setShowAdminRegister(false)}
             />
         );
     }
@@ -977,6 +1020,18 @@ function Login({ onLoginSuccess }) {
                                             }
                                         >
                                             Activate doctor account
+                                        </button>
+                                    </p>
+                                )}
+
+                                {role === "Admin" && (
+                                    <p>
+                                        Need administrative access?{" "}
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowAdminRegister(true)}
+                                        >
+                                            Request Admin account
                                         </button>
                                     </p>
                                 )}

@@ -5,9 +5,12 @@ import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
 
-// MEDCARE production backend
-const MEDCARE_API_ORIGIN =
-  "https://hospital-management-system-production-e9d93f53.up.railway.app";
+// MEDCARE API configuration
+const MEDCARE_API_ORIGIN = import.meta.env.VITE_API_URL
+  ? import.meta.env.VITE_API_URL.replace(/\/$/, "")
+  : import.meta.env.DEV
+    ? "http://localhost:8080"
+    : "https://hospital-management-system-production-e9d93f53.up.railway.app";
 
 // Keep the original browser fetch function
 const originalFetch = window.fetch.bind(window);

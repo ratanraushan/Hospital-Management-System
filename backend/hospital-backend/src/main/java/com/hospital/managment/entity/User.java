@@ -12,6 +12,9 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "name", length = 100)
+    private String name;
+
     @Column(name = "username", nullable = false)
     private String username;
 
@@ -33,7 +36,7 @@ public class User {
     @Column(name = "email")
     private String email;
 
-    // Account phone number (not unique)
+    // Account phone number
     @Column(name = "phone", length = 30)
     private String phone;
 
@@ -96,6 +99,15 @@ public class User {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    // NAME
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     // USERNAME

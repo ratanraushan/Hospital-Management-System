@@ -137,9 +137,8 @@ public class AuthService {
 
         userRepository.save(user);
 
-        // Admin must complete MFA before receiving access JWT.
-        if ("Admin".equalsIgnoreCase(user.getRole())
-                && user.isMfaRequired()) {
+        // Every Admin must complete MFA before receiving an access JWT.
+        if ("Admin".equalsIgnoreCase(user.getRole())) {
 
             String challengeToken =
                     jwtService.generateAdminMfaChallenge(
@@ -193,9 +192,7 @@ public class AuthService {
                         new RuntimeException("Admin account not found.")
                 );
 
-        if (!"Admin".equalsIgnoreCase(user.getRole())
-                || !user.isMfaRequired()) {
-
+        if (!"Admin".equalsIgnoreCase(user.getRole())) {
             throw new RuntimeException("Invalid Admin MFA request.");
         }
 
@@ -340,23 +337,33 @@ public class AuthService {
         String email = jwt.getClaimAsString("email");
         String name = jwt.getClaimAsString("name");
 
-        if (email == null || email.isBlank()) {
+        if (googleSub == null || googleSub.isBlank()) {
             throw new RuntimeException(
-                    "Google account email is missing"
+                    "Google account identifier is missing."
             );
         }
 
+        if (email == null || email.isBlank()) {
+            throw new RuntimeException(
+                    "Google account email is missing."
+            );
+        }
+
+        // GoogleTokenVerifier already checks email_verified = true.
         email = email.trim().toLowerCase();
 
         User user = userRepository
                 .findByGoogleSub(googleSub)
                 .orElse(null);
 
+        // Case 1: Google account is already linked.
         if (user != null) {
 
-            if (!"Patient".equalsIgnoreCase(user.getRole())) {
+            if (user.getEmail() == null
+                    || !user.getEmail().trim().equalsIgnoreCase(email)) {
+
                 throw new RuntimeException(
-                        "Google login is available only for Patient accounts."
+                        "Google account email does not match the registered account."
                 );
             }
 
@@ -364,24 +371,56 @@ public class AuthService {
                 throw new RuntimeException("Account is not active.");
             }
 
+            // Every Admin must complete MFA.
+            if ("Admin".equalsIgnoreCase(user.getRole())) {
+
+                String challengeToken =
+                        jwtService.generateAdminMfaChallenge(
+                                user.getId(),
+                                user.getUsername()
+                        );
+
+                boolean setupRequired =
+                        !adminMfaService.isMfaEnabled(user.getId());
+
+                String message = setupRequired
+                        ? "Admin MFA setup is required."
+                        : "Google account verified. Enter your authenticator code.";
+
+                return new LoginResponse(
+                        message,
+                        user.getUsername(),
+                        user.getRole(),
+                        true,
+                        challengeToken
+                );
+            }
+
             return createLoginResponse(user);
         }
 
+        // Case 2: Find an existing account using the verified Google email.
         user = userRepository
                 .findByEmailIgnoreCase(email)
                 .orElse(null);
 
         if (user != null) {
 
-            if (!"Patient".equalsIgnoreCase(user.getRole())) {
-                throw new RuntimeException(
-                        "This Google account cannot be linked to this account. "
-                        + "Please use your normal login."
-                );
-            }
-
             if (!"ACTIVE".equalsIgnoreCase(user.getAccountStatus())) {
                 throw new RuntimeException("Account is not active.");
+            }
+
+            // Do not link a Google account already associated with another user.
+            User linkedGoogleUser = userRepository
+                    .findByGoogleSub(googleSub)
+                    .orElse(null);
+
+            if (linkedGoogleUser != null
+                    && !linkedGoogleUser.getId().equals(user.getId())) {
+
+                throw new RuntimeException(
+                        "This Google account is already linked to another account."
+                );
             }
 
             user.setGoogleSub(googleSub);
@@ -389,10 +428,35 @@ public class AuthService {
 
             userRepository.save(user);
 
+            // Every Admin must complete MFA.
+            if ("Admin".equalsIgnoreCase(user.getRole())) {
+
+                String challengeToken =
+                        jwtService.generateAdminMfaChallenge(
+                                user.getId(),
+                                user.getUsername()
+                        );
+
+                boolean setupRequired =
+                        !adminMfaService.isMfaEnabled(user.getId());
+
+                String message = setupRequired
+                        ? "Admin MFA setup is required."
+                        : "Google account verified. Enter your authenticator code.";
+
+                return new LoginResponse(
+                        message,
+                        user.getUsername(),
+                        user.getRole(),
+                        true,
+                        challengeToken
+                );
+            }
+
             return createLoginResponse(user);
         }
 
-        // New Google accounts are Patient accounts only.
+        // Case 3: New Google accounts can register as Patients only.
         String patientId = generatePatientId();
 
         Patient patient = new Patient();
@@ -445,6 +509,11 @@ public class AuthService {
                 .orElse(null);
 
         if (user == null) {
+            return "If an account exists with these details, an OTP will be sent.";
+        }
+
+        // Do not send OTP to inactive accounts.
+        if (!"ACTIVE".equalsIgnoreCase(user.getAccountStatus())) {
             return "If an account exists with these details, an OTP will be sent.";
         }
 
@@ -528,6 +597,11 @@ public class AuthService {
                         new RuntimeException("Invalid or expired OTP.")
                 );
 
+        // Inactive accounts cannot verify password reset OTP.
+        if (!"ACTIVE".equalsIgnoreCase(user.getAccountStatus())) {
+            throw new RuntimeException("Invalid or expired OTP.");
+        }
+
         PasswordResetOtp resetOtp = passwordResetOtpRepository
                 .findTopByEmailIgnoreCaseAndUserIdOrderByCreatedAtDesc(
                         normalizedEmail,
@@ -608,6 +682,13 @@ public class AuthService {
                                 "Invalid password reset request."
                         )
                 );
+
+        // Inactive accounts cannot reset passwords.
+        if (!"ACTIVE".equalsIgnoreCase(user.getAccountStatus())) {
+            throw new RuntimeException(
+                    "Invalid password reset request."
+            );
+        }
 
         PasswordResetOtp resetOtp = passwordResetOtpRepository
                 .findTopByEmailIgnoreCaseAndUserIdOrderByCreatedAtDesc(

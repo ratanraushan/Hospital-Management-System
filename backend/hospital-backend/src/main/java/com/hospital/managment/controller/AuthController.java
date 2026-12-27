@@ -7,12 +7,14 @@ import com.hospital.managment.dto.RegisterRequest;
 import com.hospital.managment.dto.ForgotPasswordRequest;
 import com.hospital.managment.dto.VerifyOtpRequest;
 import com.hospital.managment.dto.ResetPasswordRequest;
+import com.hospital.managment.dto.AdminRegistrationRequest;
 
 import com.hospital.managment.entity.User;
 import com.hospital.managment.repository.UserRepository;
 
 import com.hospital.managment.service.AuthService;
 import com.hospital.managment.service.AdminMfaService;
+import com.hospital.managment.service.AdminRegistrationService;
 import com.hospital.managment.service.JwtService;
 
 import io.jsonwebtoken.Claims;
@@ -34,8 +36,9 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin(origins = {
-    "http://localhost:5173",
-    "https://athletic-simplicity-production-2c87fa60.up.railway.app"
+        "http://localhost:5173",
+        "https://athletic-simplicity-production-2c87fa60.up.railway.app",
+        "https://hospital-management-system-phi-kohl.vercel.app"
 })
 public class AuthController {
 
@@ -44,22 +47,28 @@ public class AuthController {
 
     private final AuthService authService;
     private final AdminMfaService adminMfaService;
+    private final AdminRegistrationService adminRegistrationService;
     private final JwtService jwtService;
     private final UserRepository userRepository;
 
     public AuthController(
             AuthService authService,
             AdminMfaService adminMfaService,
+            AdminRegistrationService adminRegistrationService,
             JwtService jwtService,
             UserRepository userRepository) {
 
         this.authService = authService;
         this.adminMfaService = adminMfaService;
+        this.adminRegistrationService = adminRegistrationService;
         this.jwtService = jwtService;
         this.userRepository = userRepository;
     }
 
+    // ==========================================
     // NORMAL LOGIN
+    // ==========================================
+
     @PostMapping("/login")
     public ResponseEntity<?> login(
             @RequestBody LoginRequest request) {
@@ -87,7 +96,53 @@ public class AuthController {
         }
     }
 
+    // ==========================================
+    // ADMIN REGISTRATION
+    // ==========================================
+
+    @PostMapping("/admin/register")
+    public ResponseEntity<?> registerAdmin(
+            @Valid @RequestBody AdminRegistrationRequest request) {
+
+        try {
+            String message =
+                    adminRegistrationService.registerAdmin(request);
+
+            return ResponseEntity
+                    .status(HttpStatus.CREATED)
+                    .body(Map.of(
+                            "message", message,
+                            "status", "PENDING"
+                    ));
+
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity
+                    .badRequest()
+                    .body(Map.of("message", e.getMessage()));
+
+        } catch (RuntimeException e) {
+            logger.error("Admin registration failed:", e);
+
+            return ResponseEntity
+                    .badRequest()
+                    .body(Map.of("message", e.getMessage()));
+
+        } catch (Exception e) {
+            logger.error("Unexpected Admin registration error:", e);
+
+            return ResponseEntity
+                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of(
+                            "message",
+                            "Unable to process Admin registration."
+                    ));
+        }
+    }
+
+    // ==========================================
     // ADMIN MFA SETUP
+    // ==========================================
+
     @PostMapping("/admin/mfa/setup")
     public ResponseEntity<?> setupAdminMfa(
             @RequestBody Map<String, String> request) {
@@ -127,7 +182,10 @@ public class AuthController {
         }
     }
 
+    // ==========================================
     // CONFIRM ADMIN MFA SETUP
+    // ==========================================
+
     @PostMapping("/admin/mfa/confirm")
     public ResponseEntity<?> confirmAdminMfa(
             @RequestBody Map<String, String> request) {
@@ -208,7 +266,10 @@ public class AuthController {
         }
     }
 
+    // ==========================================
     // VERIFY ADMIN MFA DURING LOGIN
+    // ==========================================
+
     @PostMapping("/admin/mfa/verify")
     public ResponseEntity<?> verifyAdminMfa(
             @RequestBody Map<String, String> request) {
@@ -234,7 +295,10 @@ public class AuthController {
         }
     }
 
+    // ==========================================
     // VALIDATE ADMIN MFA CHALLENGE
+    // ==========================================
+
     private User getAdminFromChallenge(String challengeToken) {
 
         if (challengeToken == null || challengeToken.isBlank()) {
@@ -248,6 +312,12 @@ public class AuthController {
 
         Long userId = claims.get("userId", Long.class);
 
+        if (userId == null) {
+            throw new IllegalArgumentException(
+                    "Invalid Admin MFA challenge."
+            );
+        }
+
         User admin = userRepository.findById(userId)
                 .orElseThrow(() ->
                         new IllegalArgumentException(
@@ -256,7 +326,6 @@ public class AuthController {
                 );
 
         if (!"Admin".equalsIgnoreCase(admin.getRole())
-                || !admin.isMfaRequired()
                 || !"ACTIVE".equalsIgnoreCase(admin.getAccountStatus())) {
 
             throw new IllegalArgumentException(
@@ -267,7 +336,10 @@ public class AuthController {
         return admin;
     }
 
+    // ==========================================
     // PATIENT REGISTRATION
+    // ==========================================
+
     @PostMapping("/register")
     public ResponseEntity<?> registerPatient(
             @RequestBody RegisterRequest request) {
@@ -294,7 +366,10 @@ public class AuthController {
         }
     }
 
+    // ==========================================
     // GOOGLE LOGIN
+    // ==========================================
+
     @PostMapping("/google")
     public ResponseEntity<?> googleLogin(
             @RequestBody Map<String, String> request) {
@@ -346,7 +421,10 @@ public class AuthController {
         }
     }
 
+    // ==========================================
     // FORGOT PASSWORD - SEND OTP
+    // ==========================================
+
     @PostMapping("/forgot-password")
     public ResponseEntity<?> forgotPassword(
             @Valid @RequestBody ForgotPasswordRequest request) {
@@ -372,7 +450,10 @@ public class AuthController {
         }
     }
 
+    // ==========================================
     // VERIFY PASSWORD RESET OTP
+    // ==========================================
+
     @PostMapping("/verify-otp")
     public ResponseEntity<?> verifyOtp(
             @Valid @RequestBody VerifyOtpRequest request) {
@@ -400,7 +481,10 @@ public class AuthController {
         }
     }
 
+    // ==========================================
     // RESET PASSWORD
+    // ==========================================
+
     @PostMapping("/reset-password")
     public ResponseEntity<?> resetPassword(
             @Valid @RequestBody ResetPasswordRequest request) {
@@ -425,7 +509,10 @@ public class AuthController {
         }
     }
 
+    // ==========================================
     // RESEND OTP
+    // ==========================================
+
     @PostMapping("/resend-otp")
     public ResponseEntity<?> resendOtp(
             @Valid @RequestBody ForgotPasswordRequest request) {

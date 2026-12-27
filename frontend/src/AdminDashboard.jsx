@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import AdminApproval from "./AdminApproval";
 import "./AdminDashboard.css";
 
 // =========================================
@@ -1573,6 +1574,27 @@ function AdminDashboard() {
 
                         <span>
                             Pharmacy
+                        </span>
+
+                    </button>
+                                        <button
+                        className={
+                            activePage === "admin-approval"
+                                ? "admin-menu-active"
+                                : ""
+                        }
+
+                        onClick={() =>
+                            setActivePage("admin-approval")
+                        }
+                    >
+
+                        <span>
+                            🛡️
+                        </span>
+
+                        <span>
+                            Admin Approval
                         </span>
 
                     </button>
@@ -4503,6 +4525,13 @@ function AdminDashboard() {
 
                     </div>
 
+                )}
+                                {/* =========================================
+                    ADMIN APPROVAL
+                ========================================= */}
+
+                {activePage === "admin-approval" && (
+                    <AdminApproval />
                 )}
 
 

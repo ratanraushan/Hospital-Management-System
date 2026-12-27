@@ -29,6 +29,26 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         this.jwtService = jwtService;
     }
 
+    // ==========================================
+    // SKIP JWT VALIDATION FOR PUBLIC AUTH APIs
+    // ==========================================
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+
+        String path = request.getServletPath();
+
+        // Login, Google login, registration, OTP,
+        // password reset and Admin MFA challenge APIs
+        // do not require an existing access JWT.
+        return path.equals("/api/auth")
+                || path.startsWith("/api/auth/");
+    }
+
+    // ==========================================
+    // JWT AUTHENTICATION FILTER
+    // ==========================================
+
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
@@ -43,8 +63,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             String token = header.substring(7);
 
             try {
+
                 // Only ACCESS tokens are allowed for normal authentication.
-                // Admin MFA challenge tokens must not authenticate API requests.
+                // Admin MFA challenge tokens cannot authenticate protected APIs.
                 if (!jwtService.isTokenValid(token)) {
                     rejectToken(response);
                     return;
@@ -57,25 +78,33 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 if (username == null || username.isBlank()
                         || role == null || role.isBlank()) {
+
                     rejectToken(response);
                     return;
                 }
 
-                if (SecurityContextHolder.getContext().getAuthentication() == null) {
+                if (SecurityContextHolder.getContext()
+                        .getAuthentication() == null) {
 
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
                                     username,
                                     null,
-                                    List.of(new SimpleGrantedAuthority(
-                                            "ROLE_" + role.toUpperCase())));
+                                    List.of(
+                                            new SimpleGrantedAuthority(
+                                                    "ROLE_" + role.toUpperCase()
+                                            )
+                                    )
+                            );
 
                     SecurityContextHolder.getContext()
                             .setAuthentication(authentication);
                 }
 
             } catch (Exception exception) {
+
                 SecurityContextHolder.clearContext();
+
                 rejectToken(response);
                 return;
             }
@@ -84,10 +113,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
-    private void rejectToken(HttpServletResponse response) throws IOException {
+    // ==========================================
+    // REJECT INVALID JWT
+    // ==========================================
+
+    private void rejectToken(HttpServletResponse response)
+            throws IOException {
+
         response.setStatus(HttpStatus.UNAUTHORIZED.value());
         response.setContentType("application/json");
+
         response.getWriter().write(
-                "{\"message\":\"Invalid or expired JWT token\"}");
+                "{\"message\":\"Invalid or expired JWT token\"}"
+        );
     }
 }
